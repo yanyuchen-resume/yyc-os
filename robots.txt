@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /assets/docs/
+
+Sitemap: https://www.yycos.com.cn/sitemap.xml

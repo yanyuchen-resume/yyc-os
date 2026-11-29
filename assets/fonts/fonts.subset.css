@@ -1,0 +1,34 @@
+/* 子集化产物：由 tools/font-subset.py 生成，勿手改。
+   只含站点实际用字；子集外的字（用户自己输入的字）回落到系统字体。 */
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(subset/noto-sans-sc-400.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(subset/noto-sans-sc-900.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(subset/space-mono-400.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(subset/space-mono-700.woff2) format('woff2');
+}

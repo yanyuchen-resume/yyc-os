@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cyber" data-mode="ultra">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#050510" />
+<meta name="color-scheme" content="dark light" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="description" content="绿源鉴工程手记：把「生成一份 ESG 分析」改成「校对一份 ESG 报告」——四个 Agent 其实是一次调用、没有页码的结论不进报告、断网也要能出结论、留一格「无法判定」。写的是取舍和代价，不是功能清单。" />
+<meta name="author" content="YYC.STUDIO" />
+<link rel="canonical" href="https://www.yycos.com.cn/case-esg.html" />
+<title>绿源鉴 · 工程手记 — 鄢雨辰 / YYC.STUDIO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050510'/%3E%3Ctext x='32' y='43' font-size='36' font-family='monospace' font-weight='700' fill='%2306B6D4' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="meta/apple-touch-icon.png" sizes="180x180" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="绿源鉴 · 工程手记" />
+<meta property="og:description" content="四个 Agent 其实是一次调用；没有页码的结论不进报告；断网也要能出结论；留一格「无法判定」。一份关于取舍的笔记。" />
+<meta property="og:url" content="https://www.yycos.com.cn/case-esg.html" />
+<meta property="og:site_name" content="YYC.STUDIO" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:image" content="https://www.yycos.com.cn/assets/images-yyc/case-esg-hero.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="assets/fonts/subset/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/subset/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261130a">
+<link rel="stylesheet" href="style.css?v=20261130a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "绿源鉴 · 工程手记",
+  "about": "ESG 漂绿风险扫描系统的工程取舍",
+  "author": { "@type": "Person", "name": "鄢雨辰", "url": "https://www.yycos.com.cn/" },
+  "datePublished": "2026-11-15",
+  "inLanguage": "zh-CN"
+}
+</script>
+<script>
+/* 主题跟随母带：读同一把 localStorage 键，不引入任何脚本依赖 */
+(function () {
+  try {
+    var t = localStorage.getItem('yyc-theme');
+    if (t === 'light' || t === 'retro' || t === 'cyber') {
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#F8F9FA' : (t === 'retro' ? '#FFFBEF' : '#050510'));
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#cs-start">跳到正文</a>
+
+<header class="cs-bar">
+  <div class="cs-bar__in">
+    <a class="cs-bar__back" href="./index.html"><span aria-hidden="true">←</span> 主界面</a>
+    <span class="cs-bar__mid">CASE 01 · 绿源鉴</span>
+    <span class="cs-bar__right">YYC.STUDIO</span>
+  </div>
+</header>
+
+<main class="cs-main" id="cs-start">
+<article>
+
+  <!-- ---------------------------------------------------------------- 首屏 -->
+  <section class="cs-hero">
+    <div class="cs-wrap">
+      <p class="cs-eyebrow">
+        <span>CASE 01</span><span class="cs-eyebrow__dot" aria-hidden="true"></span>
+        <span>ESG · 2026</span><span class="cs-eyebrow__dot" aria-hidden="true"></span>
+        <span>单人全栈</span>
+      </p>
+      <h1 class="cs-h1">绿源鉴</h1>
+      <p class="cs-sub">一份报告里的两套话，<br />怎么让机器指出哪一套站不住。</p>
+      <p class="cs-lede">
+        产品介绍在 <a href="https://esg.yycos.com.cn/" target="_blank" rel="noopener">esg.yycos.com.cn</a>，那页写得比我清楚。
+        这一页写另一件事：做它的过程中我改过哪些判断、放弃过哪些方案，以及到现在还没解决的部分。
+      </p>
+      <dl class="cs-meta">
+        <div><dt>角色</dt><dd>设计 / 前端 / 后端 / 提示词，一个人</dd></div>
+        <div><dt>起点</dt><dd>2026 年秋，为一场比赛赶出来的第一版</dd></div>
+        <div><dt>形态</dt><dd>单文件前端 + 一个流式接口 + 一个本地规则引擎</dd></div>
+        <div><dt>现状</dt><dd>在线，能扫，也会扫错</dd></div>
+      </dl>
+      <p class="cs-readtime">全文约 2600 字 · 读完 9 分钟 · 没有功能清单</p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ 01 起点 -->
+  <section class="cs-sec">
+    <div class="cs-wrap">
+      <header class="cs-sec__head">
+        <span class="cs-sec__n">01</span>
+        <h2 class="cs-sec__title">我先是被两句话卡住的</h2>
+      </header>
+
+      <p>真正让我想动手的，不是「ESG 很重要」这类话，而是同一份报告里两句话对不上。</p>
+
+      <p>
+        正文第三页写「单位产值碳排放同比下降 12%」；翻到附表 7，绝对排放量比上一年高，因为产量涨了 17%。
+        两句话都不假，甚至互相解释得很合理。但放在一起，它说明这家企业的「下降」不是减排减出来的，是分母变大的结果。
+        这才是漂绿最典型的样子：没有一句谎话，只是把有利的那个口径放在正文，把不利的那个放在附注。
+      </p>
+
+      <p>
+        人要指出这件事，得翻两遍、抄三条数据、记住页码，再写一段话把它串起来。一上午就过去了。
+        而机器做这件事不会累——但它也很容易编。<strong>这个差别，后来决定了整个系统的形状。</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ 02 判断 -->
+  <section class="cs-sec">
+    <div class="cs-wrap">
+      <header class="cs-sec__head">
+        <span class="cs-sec__n">02</span>
+        <h2 class="cs-sec__title">把「写分析」改成「做校对」</h2>
+      </header>
+
+      <p>
+        第一版是让模型读完报告，写一篇风险分析。产出的东西读起来很顺，判断也有道理——但它像一篇读后感：
+        没有一处能指回原文。在合规场景里，一篇无法复核的分析等于没有。
+      </p>
+
+      <p>
+        所以我停了两周，把要做的事重新拆了一遍。最后拆出来的不是「生成」，是「校对」：
+        校对有四件事，读、找、核、写。前三件都是笨功夫，只有最后一件需要文笔。
+      </p>
+
+      <ol class="cs-flow">
+        <li><b>01</b><span>抽</span><i>把散在正文、附表、附注里的定量与定性表述逐条抽出来，连同位置</i></li>
+        <li><b>02</b><span>找</span><i>每条主张去找两个对手：报告里别的地方、监管公开记录</i></li>
+        <li><b>03</b><span>核</span><i>对不上的才叫信号，按「差多少、差在哪」定级</i></li>
+        <li><b>04</b><span>写</span><i>把对不上的写成结论，每条挂着出处，点得开</i></li>
+      </ol>
+
+      <p>
+        这个拆分看起来只是表述问题，实际上决定了后面所有事：一旦承认自己在做校对，
+        就没办法再用「AI 觉得」当结论，也没有理由不让每条结果都带上页码。
+      </p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ 03 决定 -->
+  <section class="cs-sec">
+    <div class="cs-wrap">
+      <header class="cs-sec__head">
+        <span class="cs-sec__n">03</span>
+        <h2 class="cs-sec__title">四个决定，和它们各自的账</h2>
+      </header>
+      <p class="cs-sec__note">每条都写代价。没有代价的决定，通常是没想清楚。</p>
+
+      <article class="cs-dec">
+        <p class="cs-dec__n">决定 01</p>
+        <h3 class="cs-dec__title">四个 Agent，其实是一次调用</h3>
+        <dl class="cs-dec__rows">
+          <div>
+            <dt>做法</dt>
+            <dd>一次请求，模型在流式输出里按顺序吐出四个阶段标记，前端据此依次点亮解析、检索、验证、生成四张卡。</dd>
+          </div>
+          <div>
+            <dt>理由</dt>
+            <dd>真拆成四次串行调用，意味着四份割裂的上下文、四倍延迟，而且后一个看不到前一个的原始依据，只看到摘要——摘要里最先丢的恰恰是「这句话在第几页」。</dd>
+          </div>
+          <div>
+            <dt>代价</dt>
+            <dd>对外说「四个智能体在开会」，是包装。真实情况是「一个模型被要求分四步说话」；「检索」那一步也是模型自己在说已召回，不是真去查了库。这一条我写在这里，是因为它迟早会被人问。</dd>
+          </div>
+          <div>
+            <dt>后来</dt>
+            <dd>把溯源挪到了模型外面做：每条结论必须回指原文页码与段落，模型自述不算数。角色是真的，进程是省下来的。</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="cs-dec">
+        <p class="cs-dec__n">决定 02</p>
+        <h3 class="cs-dec__title">没有页码的结论，不进报告</h3>
+        <dl class="cs-dec__rows">
+          <div>
+            <dt>做法</dt>
+            <dd>抽取结果里，凡定位不到原文位置的条目直接丢弃，不写进最终报告。</dd>
+          </div>
+          <div>
+            <dt>理由</dt>
+            <dd>这个场景最怕的不是漏，是「看着对但没处核」。一条无法复核的高风险结论，比没有这条结论更糟——因为它会让整份报告失去可信度。</dd>
+          </div>
+          <div>
+            <dt>代价</dt>
+            <dd>召回率明显下降。很多我读着就觉得有问题的段落，因为定位不到位置被丢掉了，用户会觉得「它没看出来」。</dd>
+          </div>
+          <div>
+            <dt>现在会改</dt>
+            <dd>不应该丢，应该单独列成「待人工复核」——丢掉是把不确定性藏起来，列出来才是交还给使用者。</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="cs-dec">
+        <p class="cs-dec__n">决定 03</p>
+        <h3 class="cs-dec__title">断网也要能出结论</h3>
+        <dl class="cs-dec__rows">
+          <div>
+            <dt>做法</dt>
+            <dd>前端一个文件跑完，接口挂了就切本地规则引擎：数字前后不一致、单位缺失、同比口径混用这类硬矛盾，用规则和简单数值比较抓。</dd>
+          </div>
+          <div>
+            <dt>理由</dt>
+            <dd>这个项目最初是拿去比赛的，评审现场的网络谁也保证不了。演示到一半转圈，比功能少更致命。</dd>
+          </div>
+          <div>
+            <dt>代价</dt>
+            <dd>本地规则很笨，容易误报，只能抓最硬的矛盾。它不是「降级版 AI」，是一张不会挂的检查表。</dd>
+          </div>
+          <div>
+            <dt>意外收获</dt>
+            <dd>这套规则后来成了评测线上模型的标准——同一份报告，两边结果差太多，就知道模型这次在胡猜。</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="cs-dec">
+        <p class="cs-dec__n">决定 04</p>
+        <h3 class="cs-dec__title">留一格「无法判定」</h3>
+        <dl class="cs-dec__rows">
+          <div>
+            <dt>做法</dt>
+            <dd>风险定四档，其中一档是证据不足。四档不是「低中高极高」四等分，是三条判断加一个出口。</dd>
+          </div>
+          <div>
+            <dt>理由</dt>
+            <dd>二分类逼着模型在信息不够时必须选边，那它就一定会编。给出「无法判定」这个出口，它才有理由说「我不知道」。</dd>
+          </div>
+          <div>
+            <dt>代价</dt>
+            <dd>报告不好看。「无法判定」太多，看着像没做成事。</dd>
+          </div>
+          <div>
+            <dt>现在看</dt>
+            <dd>这是整件事里最对的一个决定。一个会说「不知道」的工具，才值得被信一次。</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ 04 界面 -->
+  <section class="cs-sec">
+    <div class="cs-wrap">
+      <header class="cs-sec__head">
+        <span class="cs-sec__n">04</span>
+        <h2 class="cs-sec__title">界面上没有一处是装饰</h2>
+      </header>
+
+      <p>
+        这一页的视觉是后来才想清楚的。第一版做得很「AI 产品」：渐变、光晕、大圆角，动画很多。
+        后来全删了，因为那些东西每一个都在说「我很先进」，而用户真正想知道的只有三件事：扫了什么、看出什么、凭什么。
+      </p>
+    </div>
+
+    <figure class="cs-fig cs-fig--wide">
+      <img src="./assets/images-yyc/case-esg-hero.webp" alt="绿源鉴首页：一句主张、一个入口、一条扫描状态栏" width="1280" height="690" loading="lazy" decoding="async">
+      <figcaption>
+        <span class="cs-fig__n">FIG.01</span>
+        首屏只有一句主张、一个入口、一条状态栏。它不是网站，是工具——工具不需要说服你留下，只需要让你开始。
+      </figcaption>
+    </figure>
+
+    <div class="cs-wrap">
+      <p>
+        四个 Agent 的关系图我坚持画成四个点围着一个调度中心，而不是一排箭头。因为「分工」这件事比「流程」更接近它真实的运作方式：
+        解析和验证会互相顶，检索会被生成退回来重找。流程图画不出这种顶撞。
+      </p>
+      <p class="cs-sec__note">
+        顺便说一句：这张图展示的是设计，不是进程。进程那边只有一次调用——见决定 01。
+      </p>
+    </div>
+
+    <figure class="cs-fig cs-fig--wide">
+      <img src="./assets/images-yyc/case-esg-agents.webp" alt="四个智能体围绕调度中心的关系图：解析、检索、验证、生成" width="1280" height="539" loading="lazy" decoding="async">
+      <figcaption>
+        <span class="cs-fig__n">FIG.02</span>
+        四个角色围着一个调度。图是设计意图，代码是一次调用里的四个阶段。
+      </figcaption>
+    </figure>
+
+    <div class="cs-wrap">
+      <p>
+        溯源看板是我最满意的一块，也是最不好看的一块。左边是风险信号在报告章节里的密度分布，右边是两个集合的重叠：
+        报告自述与监管公开记录的交集，37 项。交集之外那 63 项，是自述多、记录少的部分——漂绿通常就藏在这里。
+      </p>
+      <p>
+        这两个图都不漂亮，也没有动画。但它们能在十秒内回答「凭什么」，而这正是这类工具唯一值钱的地方。
+      </p>
+    </div>
+
+    <figure class="cs-fig cs-fig--wide">
+      <img src="./assets/images-yyc/case-esg-trace.webp" alt="溯源看板：风险信号章节分布折线图与自述、监管记录集合重叠图" width="1280" height="512" loading="lazy" decoding="async">
+      <figcaption>
+        <span class="cs-fig__n">FIG.03</span>
+        左：风险在报告里的分布。右：37 项可交叉验证，集外 63 项才是重点。
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ------------------------------------------------------------ 05 数字 -->
+  <section class="cs-sec">
+    <div class="cs-wrap">
+      <header class="cs-sec__head">
+        <span class="cs-sec__n">05</span>
+        <h2 class="cs-sec__title">几个我敢直接说的数</h2>
+      </header>
+
+      <p>
+        产品页上有一组数字：3 个大模块、50+ 份报告样本、1 个知识库、0 处信息断链。那是产品的口径，不是我的 KPI。
+        工程上我更有把握说的是下面这几个——它们都能当场验证，也都不怎么好看。
+      </p>
+
+      <div class="cs-nums">
+        <div class="cs-num"><b>1</b><span>个 HTML 文件就是整个前端，没有构建步骤，改完刷新即可</span></div>
+        <div class="cs-num"><b>2</b><span>条执行路径：模型在线走接口，离线走本地规则</span></div>
+        <div class="cs-num"><b>4</b><span>档定级，其中一档是「无法判定」</span></div>
+        <div class="cs-num"><b>0</b><span>处「AI 觉得」：每条结论都能点开原文，点不开就不写</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ 06 重来 -->
+  <section class="cs-sec">
+    <div class="cs-wrap">
+      <header class="cs-sec__head">
+        <span class="cs-sec__n">06</span>
+        <h2 class="cs-sec__title">如果重来，三件事顺序会换</h2>
+      </header>
+
+      <div class="cs-list">
+        <div class="cs-item">
+          <p class="cs-item__n">一</p>
+          <div>
+            <h3 class="cs-item__t">先做评测集，再调提示词</h3>
+            <p>我那阵子改提示词的流程是：改一版，找两三份报告试，觉得「嗯这下准了」，上线。这是最业余的地方。应该先攒三十份人工标注过的样本，每次改动跑一遍，看的是召回和误报，不是自己的手感。</p>
+          </div>
+        </div>
+        <div class="cs-item">
+          <p class="cs-item__n">二</p>
+          <div>
+            <h3 class="cs-item__t">把检索做成真的</h3>
+            <p>现在「检索」是模型自述。正确做法是外部真的召回，把召回的原文块塞回上下文，并且允许我评估它召回得准不准——召回不准的时候，后面再好的模型也是白搭。</p>
+          </div>
+        </div>
+        <div class="cs-item">
+          <p class="cs-item__n">三</p>
+          <div>
+            <h3 class="cs-item__t">少做功能，多做验证</h3>
+            <p>四档定级、防幻觉、溯源看板、AI 分身……功能加得比验证快。等到有人问「它到底准不准」，我拿不出数字，只能说「你看这个例子」。这句话我在心里说过很多次，每次说都很难受。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ 07 未解 -->
+  <section class="cs-sec">
+    <div class="cs-wrap">
+      <header class="cs-sec__head">
+        <span class="cs-sec__n">07</span>
+        <h2 class="cs-sec__title">到今天也没解决的</h2>
+      </header>
+
+      <ul class="cs-open">
+        <li><b>长报告会被截断。</b>超出上下文的部分现在是抽样送进去，抽样的规则我自己都不满意——它等于替用户决定了哪几页不重要。</li>
+        <li><b>「无法判定」的比例偏高。</b>这是诚实的代价，但没有好的办法把它降下来。硬压下去，换来的就是编。</li>
+        <li><b>跨页表格救不回来。</b>报告里一张表横跨两页，表头和数字分开，规则和模型都会读错。这一类目前只能提示「此处需人工核对」。</li>
+        <li><b>没有第三方复核。</b>整个系统是我一个人写的规则、一个人定的阈值、一个人评的效果。这是我最大的盲区，也是它现在只能当辅助工具的原因。</li>
+      </ul>
+
+      <p class="cs-close">
+        写这些不是为了显得诚实。是因为这个项目最值钱的部分不在它做对了什么，
+        而在它每一步都清楚地知道自己可能错在哪——这大概也是我做完它之后，最想带到下一个项目里的东西。
+      </p>
+    </div>
+  </section>
+
+</article>
+</main>
+
+<footer class="cs-foot">
+  <div class="cs-wrap cs-foot__in">
+    <a class="cs-foot__back" href="./index.html"><span aria-hidden="true">←</span> 回到母带</a>
+    <p class="cs-foot__next">
+      下一篇：<span class="cs-foot__soon">《时差》</span>——做完合规工具，我去做了一件完全没法被验证的事。
+    </p>
+    <p class="cs-foot__sig">鄢雨辰 / YAN YUCHEN · 重庆 · <a href="mailto:3234900187@qq.com">3234900187@qq.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>鄢雨辰 / YAN YUCHEN — 单人全栈极客</title>
+    <meta name="description" content="鄢雨辰 · 金融科技在读，单人全栈。绿源鉴 ESG 漂绿风险扫描、《时差》叙事游戏，以及写下的字。">
+    <meta name="theme-color" content="#f7f4ee">
+    <link rel="apple-touch-icon" href="meta/apple-touch-icon.png">
+    <link rel="canonical" href="https://www.yycos.com.cn/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="鄢雨辰 / YAN YUCHEN">
+    <meta property="og:description" content="单人全栈 · ESG 风控系统 · 叙事游戏 · 写代码，也写故事。">
+    <meta property="og:image" content="https://www.yycos.com.cn/meta/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/images-yyc/avatar.jpg">
+    <link rel="preload" href="assets/fonts/subset/noto-sans-sc-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/subset/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/subset/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/subset/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261130a">
+    <link rel="preload" as="image" href="assets/images-yyc/cover-morning.webp">
+    <link rel="preload" as="image" href="assets/images-yyc/cover-noon.webp">
+    <link rel="preload" as="image" href="assets/images-yyc/cover-dusk.webp">
+    <link rel="preload" as="image" href="assets/images-yyc/cover-night.webp">
+    <link rel="stylesheet" href="css/foundation.css?v=20261130a">
+    <link rel="stylesheet" href="css/base.css?v=20261130a">
+    <link rel="stylesheet" href="css/ai-portfolio.css?v=20261130a">
+    <link rel="stylesheet" href="css/ppt-portfolio.css?v=20261130a">
+    <link rel="stylesheet" href="css/media-portfolio.css?v=20261130a">
+    <link rel="stylesheet" href="css/cards.css?v=20261130a">
+    <link rel="stylesheet" href="css/yyc.css?v=20261130a">
+    <link rel="stylesheet" href="css/theme-dark.css?v=20261130a">
+</head>
+<body>
+
+<!-- SVG Icons Definition for Drag Borders -->
+<svg class="u-hidden">
+    <symbol id="icon-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+    </symbol>
+    <symbol id="icon-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </symbol>
+</svg>
+
+<div class="container">
+    
+    
+    <div class="toolbar no-print">
+    <button class="btn-print no-print" onclick="window.print()" title="打印或保存为PDF">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        <span class="print-text">导出 PDF</span>
+    </button>
+    <button class="btn-print no-print" id="themeToggle" type="button" title="切换黑夜模式" aria-label="切换黑夜模式">
+        <svg id="iconMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+        <svg class="u-hidden" id="iconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+    </button>
+</div>
+
+    <header class="hero">
+        <div class="hero-text-area">
+
+            <div class="hero-tags hero-anim-item delay-1">
+                <span class="tag dark"><span class="tag-dot"></span> IDENTITY: SOLO_FULLSTACK</span>
+                <span class="tag">INTEREST: RAG / INDIE_GAME</span>
+                <div class="tag-version">P O R T F O L I O &nbsp; // &nbsp; R E E L _ 0 4</div>
+            </div>
+
+            <div class="hero-title-group hero-anim-item delay-2">
+                <h1 class="hero-name">鄢雨辰<span class="dot">.</span></h1>
+                <div class="hero-avatar">
+                    <img src="assets/images-yyc/avatar.jpg" alt="个人头像" loading="lazy" onerror="this.style.display='none'">
+                </div>
+            </div>
+
+            <h2 class="hero-flog hero-anim-item delay-3">写代码，也写故事。</h2>
+            <div class="hero-en hero-anim-item delay-3">ONE PERSON · BUILD &amp; WRITE</div>
+            <p class="hero-intro hero-anim-item delay-4">
+                金融科技在读，<strong>单人全栈</strong>。这里放的是做完的东西。
+            </p>
+        </div>
+
+        <div class="scroll-pin-wrapper" id="pin-wrapper">
+            <div class="scroll-pin-sticky" id="pin-sticky">
+
+                <div class="horizontal-track-container">
+                    <div class="skills-grid horizontal-track" id="skills-track">
+    <article class="card card--night" data-bg="assets/images-yyc/cover-night.webp" onclick="openAIPage()">
+        <div class="card__bg" aria-hidden="true"></div>
+        <div class="card__amb" aria-hidden="true"></div>
+        <div class="card__glow" style="--gx:66%;--gy:19%" aria-hidden="true"></div>
+        <div class="card__body">
+            <div class="card__kicker">01 / ESG 风控系统</div>
+            <div class="card__title-row">
+                <svg class="card__icon" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.3-8 10-4.6-.7-8-5-8-10V6l8-4zm0 2.2L6 7.2V12c0 3.9 2.6 7.3 6 7.9 3.4-.6 6-4 6-7.9V7.2l-6-3z"/></svg>
+                <h3 class="card__title">绿源鉴<br>ESG</h3>
+            </div>
+            <div class="card__cta">进入 ESG 项目 ↗<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+        </div>
+    </article>
+
+    <article class="card" data-bg="assets/images-yyc/cover-noon.webp" onclick="openPPTPage()">
+        <div class="card__bg" aria-hidden="true"></div>
+        <div class="card__amb" aria-hidden="true"></div>
+        <div class="card__glow" style="--gx:46%;--gy:12%" aria-hidden="true"></div>
+        <div class="card__body">
+            <div class="card__kicker">02 / 设计与演示</div>
+            <div class="card__title-row">
+                <svg class="card__icon" viewBox="0 0 24 24"><path d="M3 3h18v14H3zM21 19H3v2h18v-2zM7 14h2v-4H7v4zm4 0h2V7h-2v7zm4 0h2v-2h-2v2z"/></svg>
+                <h3 class="card__title">PPT<br>设计者</h3>
+            </div>
+            <div class="card__cta">进入 作品集 ↗<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+        </div>
+    </article>
+
+    <article class="card" data-bg="assets/images-yyc/cover-dusk.webp" onclick="openMediaPage()">
+        <div class="card__bg" aria-hidden="true"></div>
+        <div class="card__amb" aria-hidden="true"></div>
+        <div class="card__glow" style="--gx:50%;--gy:71%" aria-hidden="true"></div>
+        <div class="card__body">
+            <div class="card__kicker">03 / 影像与叙事</div>
+            <div class="card__title-row">
+                <svg class="card__icon" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4zM15 16H5V8h10v8z"/></svg>
+                <h3 class="card__title">叙事<br>游戏</h3>
+            </div>
+            <div class="card__cta">进入《时差》 ↗<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></div>
+        </div>
+    </article>
+
+    <article class="card card--empty" data-bg="assets/images-yyc/cover-morning.webp">
+        <div class="card__bg" aria-hidden="true"></div>
+        <div class="card__amb" aria-hidden="true"></div>
+        <div class="card__glow" style="--gx:38%;--gy:71%" aria-hidden="true"></div>
+        <div class="card__body">
+            <div class="card__kicker">04 / 独立开发与交付</div>
+            <div class="card__title-row">
+                <svg class="card__icon" viewBox="0 0 24 24"><path d="M21 11.5v-1c0-2.8-2.2-5-5-5H8c-2.8 0-5 2.2-5 5v1c-1.1 0-2 .9-2 2s.9 2 2 2v1c0 2.8 2.2 5 5 5h8c2.8 0 5-2.2 5-5v-1c1.1 0 2-.9 2-2s-.9-2-2-2zm-12 3c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm6 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                <h3 class="card__title">AIGC<br>实战</h3>
+            </div>
+            <div class="card__cta"><span class="card__soon">筹备中<i>2026 冬</i></span></div>
+        </div>
+    </article>
+</div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <div class="u-px-1" id="main-content">
+
+        <section class="academic-section">
+            <div class="academic-header fade-in-up">
+                <div class="academic-tag">
+                    <svg viewBox="0 0 24 24"><path d="M4 19h16v2H4zM20 3H4v14h16V3zm-2 12H6V5h12v10zm-3-8h-6v2h6V7zm0 4h-6v2h6v-2z"/></svg>
+                    ACADEMIC <span>// 关于我</span>
+                </div>
+                <h2 class="academic-title">关于我<span class="dot u-acc">。</span></h2>
+            </div>
+
+            <div class="academic-card fade-in-up delay-100">
+                <svg class="academic-watermark" viewBox="0 0 24 24"><path d="M13 3L4 14h7v7l9-11h-7V3z"/></svg>
+
+                <div class="academic-row">
+                    <div class="academic-label">院校 <em class="lab-en">SCHOOL</em></div>
+                    <div class="academic-value">重庆城市科技学院</div>
+                </div>
+                <div class="academic-row">
+                    <div class="academic-label">专业 <em class="lab-en">MAJOR</em></div>
+                    <div class="academic-value">金融科技</div>
+                </div>
+                <div class="academic-row">
+                    <div class="academic-label">阶段 <em class="lab-en">YEAR</em></div>
+                    <div class="academic-value">大一上</div>
+                </div>
+                <div class="academic-row">
+                    <div class="academic-label">主线 <em class="lab-en">FOCUS</em></div>
+                    <div class="academic-value">一个人做完整个流程</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 作品 -->
+        <section class="portfolio-section u-mb-6">
+            <div class="academic-header fade-in-up u-mb-2">
+                <div class="academic-tag">
+                    <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    SELECTED WORKS <span>// 作品</span>
+                </div>
+                <h2 class="academic-title">作品<span class="dot u-acc">。</span></h2>
+            </div>
+
+            <!-- 点击任意一个色块跳转至 作品页面顶部 -->
+            <div class="dark-portfolio-container fade-in-up delay-100">
+                <div class="dp-item" data-hover-img="assets/images-yyc/frame-esg.webp" loading="lazy" onclick="openAIPage()">
+                    <div class="dp-trk">TRK 01 &nbsp;·&nbsp; SIDE A</div>
+                    <div class="dp-number">01</div>
+                    <div class="dp-text">
+                        <h3 class="dp-title">绿源鉴 ESG</h3>
+                        <div class="dp-en">ESG RISK ENGINE · RAG + FOUR-TIER GRADING</div>
+                        <div class="dp-desc">一份 ESG 报告拆成四档风险，结论可回溯原文。</div>
+                    </div>
+                    <div class="dp-date">2026.10 · 00:12:08</div>
+                </div>
+
+                <div class="dp-item" data-hover-img="assets/images-yyc/frame-shicha.webp" loading="lazy" onclick="openMediaPage()">
+                    <div class="dp-trk">TRK 02 &nbsp;·&nbsp; SIDE A</div>
+                    <div class="dp-number">02</div>
+                    <div class="dp-text">
+                        <h3 class="dp-title">时差</h3>
+                        <div class="dp-en">INTERACTIVE FICTION · SOLO BUILT</div>
+                        <div class="dp-desc">七天二十六条碎片，打两遍才见真结局。</div>
+                    </div>
+                    <div class="dp-date">2026.9 · 00:07:04</div>
+                </div>
+
+                <div class="dp-item" onclick="location.href='writing.html'">
+                    <div class="dp-trk">TRK 03 &nbsp;·&nbsp; SIDE B</div>
+                    <div class="dp-number">03</div>
+                    <div class="dp-text">
+                        <h3 class="dp-title">编译一场灰蓝色的雨</h3>
+                        <div class="dp-en">WRITING · POEM &amp; MAKING-OF</div>
+                        <div class="dp-desc">一首诗，三篇手记，含一次答辩复盘。</div>
+                    </div>
+                    <div class="dp-date">2026.11 · 00:03:12</div>
+                </div>
+
+                <div class="dp-item" data-hover-img="assets/images-yyc/frame-esg.webp" loading="lazy" onclick="window.open('https://3d.yycos.com.cn','_blank')">
+                    <div class="dp-trk">TRK 04 &nbsp;·&nbsp; SIDE A</div>
+                    <div class="dp-number">04</div>
+                    <div class="dp-text">
+                        <h3 class="dp-title">3D_LAB</h3>
+                        <div class="dp-en">WEBGL PLAYGROUND · RAW CANVAS</div>
+                        <div class="dp-desc">没用引擎，原生 WebGL 手写的。</div>
+                    </div>
+                    <div class="dp-date">2026.9 · 00:07:04</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 磁带库 -->
+        <section class="library-entry-section" aria-labelledby="library-entry-title">
+            <a class="library-entry" href="tape-lib.html">
+                <img class="library-entry-cover" src="assets/library/entry-cover.jpg" alt="" loading="lazy">
+                <div class="library-entry-copy">
+                    <h2 id="library-entry-title">磁带库</h2>
+                    <div class="lib-en">TAPE LIBRARY · INFINITE RAY</div>
+                    <p>把做过的东西都存在这里，一直往下走。</p>
+                    <span class="library-entry-link">进入 磁带库 ↗</span>
+                </div>
+            </a>
+            <a class="library-entry-alt" href="tape-shelf.html">或试 3D 走廊 ↗</a>
+        </section>
+
+        <!-- ================= 纯享版：2D 层叠椭圆轮播图 ================= -->
+        <section class="portfolio-section u-mb-6">
+            <div class="academic-header fade-in-up u-mb-2">
+                <div class="academic-tag">
+                    <svg viewBox="0 0 24 24"><path d="M3 3h18v14H3zM21 19H3v2h18v-2zM7 14h2v-4H7v4zm4 0h2V7h-2v7zm4 0h2v-2h-2v2z"/></svg>
+                    HONORS <span>// 荣誉与证书</span>
+                </div>
+                <h2 class="academic-title">荣誉墙<span class="dot u-acc">。</span></h2>
+                <p class="honors-note">全部可核验 · 提供原件与证书编号</p>
+            </div>
+
+            <!-- 完全扁平化，仅用 2D TranslateX 和 Scale 呈现堆叠 -->
+            <div class="elliptical-slider-wrapper fade-in-up delay-100" id="elliptical-slider">
+                <div class="elliptical-container" id="elliptical-container">
+                        <div class="elliptical-item" data-img="assets/images-yyc/case-esg-hero.webp"><img src="assets/images-yyc/case-esg-hero.webp" alt="绿源鉴 · ESG 封面" loading="lazy" onerror="this.style.display='none'"></div>
+                        <div class="elliptical-item" data-img="assets/images-yyc/cert-damo-adv.webp"><img src="assets/images-yyc/cert-damo-adv.webp" alt="达摩院 AI 训练师 · 高级" loading="lazy" onerror="this.style.display='none'"></div>
+                        <div class="elliptical-item" data-img="assets/images-yyc/cert-damo-jun.jpg"><img src="assets/images-yyc/cert-damo-jun.jpg" alt="达摩院 AI 训练师 · 初级" loading="lazy" onerror="this.style.display='none'"></div>
+                        <div class="elliptical-item" data-img="assets/images-yyc/cert-marathon.jpg"><img src="assets/images-yyc/cert-marathon.jpg" alt="重庆两江摇滚半马 · 证书" loading="lazy" onerror="this.style.display='none'"></div>
+                        <div class="elliptical-item" data-img="assets/images-yyc/cert-guard.webp"><img src="assets/images-yyc/cert-guard.webp" alt="优秀国旗护旗手" loading="lazy" onerror="this.style.display='none'"></div>
+                        <div class="elliptical-item" data-img="assets/images-yyc/photo-guard.jpg"><img src="assets/images-yyc/photo-guard.jpg" alt="国旗护卫队" loading="lazy" onerror="this.style.display='none'"></div>
+                        <div class="elliptical-item" data-img="assets/images-yyc/group-flag.webp"><img src="assets/images-yyc/group-flag.webp" alt="团旗合影" loading="lazy" onerror="this.style.display='none'"></div>
+                        <div class="elliptical-item" data-img="assets/images-yyc/marathon.webp"><img src="assets/images-yyc/marathon.webp" alt="半马完赛" loading="lazy" onerror="this.style.display='none'"></div>
+                </div>
+            </div>
+
+            <div class="elliptical-nav-container fade-in-up delay-100">
+                <div class="elliptical-line"></div>
+                <div class="elliptical-nav-buttons">
+                    <button class="ell-btn ell-prev">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <button class="ell-btn ell-next">
+                        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 特别鸣谢 -->
+        <section class="portfolio-section u-mb-6">
+            <div class="academic-header fade-in-up u-mb-1">
+                <div class="academic-tag">
+                    <svg class="u-ico-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    CONTACT <span>// 联络通道</span>
+                </div>
+                <h2 class="academic-title u-mb-15">联系方式<span class="dot u-acc">。</span></h2>
+
+                <!-- 核心修改：精炼鸣谢文案 -->
+                <p class="portfolio-desc u-lead u-mb-25">
+                    有活要交、有话要说，直接找我就行。工作日 10:00–22:00 在线；简历投递优先走邮箱。<br>
+                    WeChat <strong>yyc3234900187</strong> &nbsp;·&nbsp; E-mail <strong>3234900187@qq.com</strong> &nbsp;·&nbsp; TEL <strong>183 2340 4877</strong>
+                </p>
+
+                <div class="dark-portfolio-container fade-in-up delay-100 u-mt-2">
+                    <div class="dp-item u-pointer"  onclick="window.open('https://ai.yycos.com.cn','_blank')" role="link" tabindex="0">
+                        <div class="dp-number">AI</div>
+                        <div class="dp-text">
+                            <h3 class="dp-title">数字生命体</h3>
+                            <div class="dp-en">AI CORE · DIGITAL ENTITY · ALWAYS ON</div>
+                            <div class="dp-desc">一直在线的子站，点进去就能问。</div>
+                        </div>
+                        <div class="dp-date">LIVE</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 足迹墙 ===== -->
+        <section class="portfolio-section u-mb-5">
+            <div class="academic-header fade-in-up u-mb-14">
+                <div class="academic-tag">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z"/></svg>
+                    GUESTBOOK <span>// 访客足迹</span>
+                </div>
+                <h2 class="academic-title">足迹墙<span class="dot u-acc">。</span></h2>
+            </div>
+
+            <details class="wall-fold">
+                <summary class="wall-fold__sum">留一句话 →<span>GUESTBOOK</span></summary>
+            <div class="wall">
+                <form class="wall__form tape-label-form" id="wallForm">
+                    <input class="field" id="wallName" type="text" placeholder="你的代号（如：路过的朋友）" maxlength="24" autocomplete="off">
+                    <input class="field" id="wallMsg" type="text" placeholder="留一句话…" maxlength="120" autocomplete="off">
+                    <button class="wall__btn" type="submit">提交打卡</button>
+                    <p class="wall__hint" id="wallHint">读取中…</p>
+                </form>
+                <div class="wall__list" id="wallList" aria-live="polite"></div>
+            </div>
+            </details>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        <p>有事直接说，不用绕：</p>
+        <p class="u-sub">TEL: 183 2340 4877 &nbsp;|&nbsp; WeChat: yyc3234900187 &nbsp;|&nbsp; E-mail: 3234900187@qq.com</p>
+        <p class="u-mt-2 u-dim">© 2026 鄢雨辰 / YYC.STUDIO · Designed &amp; built by hand.</p>
+    </footer>
+
+</div>
+
+<!-- ================= 1. 作品专属展示页 ================= -->
+<div id="ai-portfolio-page">
+    <button class="btn-close-overlay" onclick="closeAIPage()">&lt; 返回简历</button>
+
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="glow-orb"></div>
+
+    <div class="ai-hero-section">
+        <div class="title-wrapper-ai">
+            <h1 class="glitch-text" data-text="作品">作品</h1>
+            <p class="ai-subtitle-en">INTELLIGENT DEVELOPMENT LAB // 2026</p>
+        </div>
+    </div>
+
+        
+
+<div class="ai-content-section">
+        <div class="ai-project-card ai-fade-in">
+            <img src="assets/images-yyc/project-esg.webp" alt="绿源鉴 · ESG 漂绿风险扫描" class="ai-project-img">
+            <div class="ai-project-meta">四档冲突定级 · 每条结论带页码 · 14 页答辩演示 &nbsp;&nbsp;|&nbsp;&nbsp; 2026.10</div>
+            <h2 class="ai-project-title-en">绿源鉴 · ESG 漂绿风险扫描</h2>
+            <div class="ai-project-acts">
+                <a class="ai-act ai-act--solid" href="https://esg-risk-scanner.netlify.app/" target="_blank" rel="noopener">线上演示 ↗</a>
+                <a class="ai-act" href="case-esg.html">工程手记 ↗</a>
+            </div>
+        </div>
+        
+        
+        <article class="ai-project-card ai-fade-in delay-100">
+        <div class="ai-project-meta">TAKE 02 &nbsp;·&nbsp; 项目负责人 &nbsp;&nbsp;|&nbsp;&nbsp; 2026 &nbsp;&nbsp;|&nbsp;&nbsp; 00:04:12:06</div>
+        <h3 class="ai-project-title-en">大学生数字经济创新应用大赛</h3>
+        <p class="esg-take__desc">主导多智能体（Multi-Agent）协同架构设计，独立完成前端交互开发。调度多个 AI 智能体完成复杂数据检索，并统筹商业路演（BP 撰写 / 产品演示）。</p>
+        <ul class="esg-take__tags"><li>多智能体</li><li>架构设计</li></ul>
+        <a class="esg-take__link" href="writing.html#fanpan">读这次答辩的复盘 ↗</a>
+    </article>
+
+</div>
+
+    
+</div>
+
+<!-- ================= 2. PPT设计者 专属展示页 ================= -->
+<div id="ppt-portfolio-page">
+
+    <button class="btn-close-ppt" onclick="closePPTPage()">&lt; 返回简历</button>
+
+        
+
+    <div class="ppt-hero-section">
+        <div class="glass-rain-layer">
+            <div class="ink-drop drop-1"></div>
+            <div class="ink-drop drop-2"></div>
+            <div class="ink-drop drop-3"></div>
+            <div class="ink-drop drop-4"></div>
+            <div class="ink-drop drop-5"></div>
+            <div class="ink-drop drop-6"></div>
+            <div class="ink-drop drop-7"></div>
+        </div>
+
+        <div class="ink-text-container">
+            <div class="ppt-top-en">VISUAL DESIGN &amp; PRESENTATION</div>
+            <h1 class="ppt-ink-text">PPT设计者</h1>
+        </div>
+        <div class="ppt-tags-wrapper">
+            <div class="ppt-tag-card">证书 · 现场 · 报道</div>
+            <div class="ppt-tag-card">奖状、合影，和那些被记录下来的时刻</div>
+        
+        </div>
+    </div>
+
+    <div class="ppt-canvas-section" id="ppt-canvas-section">
+
+        <div class="ppt-canvas-title fade-in-up" id="ppt-canvas-title">
+            <h2>作品集</h2>
+            <div class="canvas-subtitle-en">INFINITE CANVAS <span>// ESG CASE</span></div>
+            <p class="u-caption">- 任意方向拖拽或滑动，点击图片放大 -</p>
+
+            <div class="ppt-scroll-hint" id="reveal-canvas-btn" title="点击探索无限画布">
+                <div class="ppt-scroll-arrow"></div>
+            </div>
+        </div>
+
+        <!-- 核心重构：2D 交错无限画布引擎，纯JS驱动，带自适应补充双倍图片 -->
+        <div class="infinite-canvas-wrapper dedicated-canvas-wrapper" id="dedicated-infinite-wrapper">
+
+            <!-- DRAG 滚动边框：顺时针方向流转，无缝连接，加粗大箭头 -->
+            <div class="drag-border-overlay" id="drag-border">
+                <div class="drag-bar top">
+                    <div class="marquee-content right-anim">
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                    </div>
+                    <div class="marquee-content right-anim">
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                    </div>
+                </div>
+                <div class="drag-bar bottom">
+                    <div class="marquee-content left-anim">
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                    </div>
+                    <div class="marquee-content left-anim">
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-l"></use></svg></span>
+                    </div>
+                </div>
+                <div class="drag-bar left">
+                    <div class="marquee-content left-anim">
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                    </div>
+                    <div class="marquee-content left-anim">
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                    </div>
+                </div>
+                <div class="drag-bar right">
+                    <div class="marquee-content right-anim">
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                    </div>
+                    <div class="marquee-content right-anim">
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                        <span class="drag-text-item">DRAG <svg class="arr-ico"><use href="#icon-arrow-r"></use></svg></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-viewport">
+            <!-- 16 张原始素材；循环副本由画布按实际展示尺寸补齐 -->
+            <div class="infinite-canvas-container">
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-01.webp"><img src="assets/images-yyc/esg-slide-01.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-02.webp"><img src="assets/images-yyc/esg-slide-02.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-03.webp"><img src="assets/images-yyc/esg-slide-03.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-04.webp"><img src="assets/images-yyc/esg-slide-04.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-05.webp"><img src="assets/images-yyc/esg-slide-05.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-06.webp"><img src="assets/images-yyc/esg-slide-06.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-07.webp"><img src="assets/images-yyc/esg-slide-07.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-08.webp"><img src="assets/images-yyc/esg-slide-08.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-09.webp"><img src="assets/images-yyc/esg-slide-09.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-10.webp"><img src="assets/images-yyc/esg-slide-10.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-11.webp"><img src="assets/images-yyc/esg-slide-11.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-12.webp"><img src="assets/images-yyc/esg-slide-12.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-13.webp"><img src="assets/images-yyc/esg-slide-13.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-14.webp"><img src="assets/images-yyc/esg-slide-14.webp" loading="lazy" onerror="this.style.display='none'"></div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<div class="ppt-lightbox" id="ppt-lightbox" role="dialog" aria-modal="true" aria-label="PPT 作品预览">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭预览">×</button>
+    <img id="ppt-lightbox-img" alt="PPT 作品完整预览">
+</div>
+
+<!-- ================= 3. 自媒体创作者 专属展示页 ================= -->
+<div id="media-portfolio-page">
+    <button class="btn-close-media" onclick="closeMediaPage()">< 返回简历</button>
+    <div class="media-hero-section">
+        <div class="media-stage">
+
+            <div class="projector-rig projector-broken" id="media-projector-rig">
+                <svg class="cinema-projector-svg" viewBox="0 10 320 230" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="70" y="120" width="140" height="120" fill="#2c2c2c" rx="10"/>
+                    <rect x="80" y="130" width="120" height="100" fill="#1a1a1a" rx="5"/>
+                    <circle cx="100" cy="180" r="15" fill="#444"/>
+                    <circle cx="100" cy="180" r="5" fill="#111"/>
+                    <circle cx="140" cy="200" r="8" fill="#444"/>
+                    <circle cx="170" cy="150" r="10" fill="#444"/>
+                    <rect x="110" y="140" width="60" height="30" fill="#333" rx="2"/>
+                    <g class="reel-spin" style="transform-origin: 90px 60px;">
+                        <circle cx="90" cy="60" r="50" fill="#333"/>
+                        <circle cx="90" cy="60" r="45" fill="none" stroke="#555" stroke-width="4"/>
+                        <circle cx="90" cy="30" r="12" fill="#030303"/>
+                        <circle cx="65" cy="75" r="12" fill="#030303"/>
+                        <circle cx="115" cy="75" r="12" fill="#030303"/>
+                        <circle cx="90" cy="60" r="8" fill="#111"/>
+                    </g>
+                    <g class="reel-spin" style="transform-origin: 200px 60px;">
+                        <circle cx="200" cy="60" r="50" fill="#333"/>
+                        <circle cx="200" cy="60" r="45" fill="none" stroke="#555" stroke-width="4"/>
+                        <circle cx="200" cy="30" r="12" fill="#030303"/>
+                        <circle cx="175" cy="75" r="12" fill="#030303"/>
+                        <circle cx="225" cy="75" r="12" fill="#030303"/>
+                        <circle cx="200" cy="60" r="8" fill="#111"/>
+                    </g>
+                    <rect x="210" y="150" width="25" height="40" fill="#111"/>
+                    <rect x="235" y="155" width="10" height="30" fill="#333"/>
+                    <polygon points="245,155 300,130 300,210 245,185" fill="#1a1a1a"/>
+                    <circle cx="295" cy="170" r="10" fill="#fff" class="lens-flare-svg"/>
+                </svg>
+                <div class="projector-beam"></div>
+            </div>
+
+            <div class="media-text-wrapper">
+                <div class="media-top-en">INTERACTIVE FICTION</div>
+                <div class="media-ink-text-wrapper">
+                    <h1 class="media-ink-text">时差</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="media-content-section tf">
+        <div class="tf__k">INTERACTIVE FICTION · 2026</div>
+        <h1 class="tf__title">时差 · 独立叙事游戏</h1>
+        <p class="tf__lede">同一条走廊，同一个晚上，两个人的表越走越远。7 天双线，26 条碎片。</p>
+
+        <!-- 磁带卡 · 主封面 -->
+        <figure class="tape">
+            <div class="tape__perf" aria-hidden="true"></div>
+            <div class="tape__body">
+                <span class="tape__idx">02</span>
+                <span class="tape__badge">FEATURE</span>
+                <img class="tape__shot" src="assets/images-yyc/frame-shicha.webp" alt="时差 · 独立叙事游戏" loading="lazy">
+                <figcaption class="tape__cap">时差 <span>/</span> SHICHA</figcaption>
+            </div>
+            <div class="tape__foot">
+                <span class="tape__rec"><i></i>REC</span>
+                <span class="tape__tc" id="tapeTc">00:00:00:00</span>
+            </div>
+            <div class="tape__perf" aria-hidden="true"></div>
+        </figure>
+
+        <!-- 磁带卡 · 三条内容 -->
+        <div class="tape-strip">
+            <figure class="tape tape--mini">
+                <div class="tape__perf" aria-hidden="true"></div>
+                <div class="tape__body">
+                    <span class="tape__idx">03</span>
+                    <span class="tape__badge">WORLD</span>
+                    <div class="tape__panel">一座城市、一所学校，和一段走不回去的时间</div>
+                </div>
+                <div class="tape__foot"><span class="tape__rec"><i></i>REC</span><span class="tape__tc">00:02:14:08</span></div>
+                <div class="tape__perf" aria-hidden="true"></div>
+            </figure>
+            <figure class="tape tape--mini">
+                <div class="tape__perf" aria-hidden="true"></div>
+                <div class="tape__body">
+                    <span class="tape__idx">04</span>
+                    <span class="tape__badge">BRANCH</span>
+                    <div class="tape__panel">分支写在选择里，结局不由系统替你圆</div>
+                </div>
+                <div class="tape__foot"><span class="tape__rec"><i></i>REC</span><span class="tape__tc">00:04:37:12</span></div>
+                <div class="tape__perf" aria-hidden="true"></div>
+            </figure>
+            <figure class="tape tape--mini">
+                <div class="tape__perf" aria-hidden="true"></div>
+                <div class="tape__body">
+                    <span class="tape__idx">05</span>
+                    <span class="tape__badge">STAGE</span>
+                    <div class="tape__panel">演出、配乐与界面，全部一个人做完</div>
+                </div>
+                <div class="tape__foot"><span class="tape__rec"><i></i>REC</span><span class="tape__tc">00:07:02:19</span></div>
+                <div class="tape__perf" aria-hidden="true"></div>
+            </figure>
+        </div>
+
+        <div class="tf__acts">
+            <a class="tf__btn tf__btn--solid" href="https://shicha.yycos.com.cn/" target="_blank" rel="noopener">去玩 ↗</a>
+            <a class="tf__btn" href="writing.html">读《时差》的创作手记 ↗</a>
+            <a class="tf__btn" href="assets/docs/shicha-design-v3.7.pdf" download>↓ 设计纲要 PDF</a>
+            <a class="tf__btn" href="case-esg.html">看另一件工程手记 ↗</a>
+        </div>
+    </div>
+</div>
+
+<!-- 脚本逻辑 -->
+<script src="js/theme.js?v=20261130a" defer></script>
+<script src="js/main.js?v=20261130a" defer></script>
+<script src="js/cards.js?v=20261130a" defer></script>
+<script src="js/home.js?v=20261130a" defer></script>
+<script src="js/ai-portfolio.js?v=20261130a" defer></script>
+<script src="js/ppt-wall.js?v=20261130a" defer></script>
+
+<script src="js/wall.js?v=20261130a" defer></script>
+</body>
+</html>

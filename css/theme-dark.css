@@ -1,0 +1,94 @@
+/* ============ 黑夜模式 ============ */
+html[data-yyc-theme="dark"]{
+  --bg-page:#0a0c10;
+  --bg-card:#13171d;
+  --text-primary:#f1f3f5;
+  --text-secondary:#a6b0ba;
+  --text-tertiary:#6b7681;
+  --accent-color:#22d3ee;
+  --border-color:#232932;
+  --bg-muted:#15191f;
+  --shadow-sm:0 4px 6px -1px rgba(0,0,0,.5);
+  --shadow-md:0 10px 15px -3px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+html[data-yyc-theme="dark"] body{
+  background-color:#0a0c10;
+  color:#f1f3f5;
+}
+/* 卡片与容器 */
+html[data-yyc-theme="dark"] .academic-card{
+  background:#11151b;
+  border:1px solid #232932;
+  box-shadow:0 18px 40px -30px rgba(0,0,0,.9);
+}
+html[data-yyc-theme="dark"] .library-entry{
+  border:1px solid #232932;
+  box-shadow:0 24px 50px -32px rgba(0,0,0,.9);
+}
+/* 顶栏/按钮 */
+html[data-yyc-theme="dark"] .btn-print{
+  background:#1a2027;
+  color:#f1f3f5;
+  border:1px solid #2a313b;
+}
+html[data-yyc-theme="dark"] .btn-print:hover{ background:var(--accent-color); color:#04121a; }
+html[data-yyc-theme="dark"] .tag{
+  border-color:#2a313b;
+  color:#c9d1d9;
+}
+html[data-yyc-theme="dark"] .tag.dark{
+  background:#f1f3f5; color:#0a0c10; border-color:#f1f3f5;
+}
+/* 页脚与分隔 */
+html[data-yyc-theme="dark"] .footer{
+  border-top-color:#232932;
+  color:#6b7681;
+}
+html[data-yyc-theme="dark"] .academic-title{ color:#f1f3f5; }
+html[data-yyc-theme="dark"] .academic-value{ color:#e6ebef; }
+html[data-yyc-theme="dark"] .academic-label{ color:#8b96a1; }
+html[data-yyc-theme="dark"] .hero-intro,
+html[data-yyc-theme="dark"] .hero-flog{ color:#e6ebef; }
+/* 轮播：椭圆卡片的底色 */
+html[data-yyc-theme="dark"] .elliptical-item{
+  background:#15191f;
+  box-shadow:0 20px 44px -26px rgba(0,0,0,.9);
+}
+html[data-yyc-theme="dark"] .ell-btn{
+  background:#1a2027; border-color:#2a313b; color:#e6ebef;
+}
+html[data-yyc-theme="dark"] .elliptical-line{ background:#232932; }
+/* 留言墙 */
+html[data-yyc-theme="dark"] .wall .field{
+  background:#15191f; border-color:#232932; color:#f1f3f5;
+}
+html[data-yyc-theme="dark"] .wall .msg{ background:#15191f; border-color:#232932; }
+/* 滚动条 */
+html[data-yyc-theme="dark"] ::-webkit-scrollbar-track{ background:#0a0c10; }
+html[data-yyc-theme="dark"] ::-webkit-scrollbar-thumb{ background:#2a313b; border-color:#0a0c10; }
+
+/* 打印永远是白纸 */
+@media print{
+  html[data-yyc-theme="dark"] body{ background:#fff !important; color:#000 !important; }
+}
+
+/* 顶栏按钮：包在一个工具条里，永远并排 */
+.toolbar{
+  position: absolute; top: 10px; right: 10px; z-index: 12;
+  display: flex; align-items: center; gap: 10px;
+}
+.toolbar .btn-print{
+  position: static; top: auto; right: auto; margin: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.toolbar .btn-print svg{ pointer-events: none; }
+
+/* 足迹墙表单：深色下换边线 */
+html[data-yyc-theme="dark"] .tape-label-form{
+  background: rgba(255,255,255,.03);
+  border-color: rgba(255,255,255,.16);
+}
+html[data-yyc-theme="dark"] .tape-label-form::after{
+  background-image: radial-gradient(circle, rgba(255,255,255,.16) 1.4px, transparent 1.6px);
+}

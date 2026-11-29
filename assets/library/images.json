@@ -1,0 +1,98 @@
+[
+ {
+  "id": "cover-01",
+  "title": "透明磁带 · 封面",
+  "cover": "assets/generated/cover-cassette.webp",
+  "tag": "COVER"
+ },
+ {
+  "id": "img-01",
+  "title": "绿源鉴 · ESG 漂绿扫描",
+  "cover": "assets/images-yyc/frame-esg.webp",
+  "tag": "PROJECT"
+ },
+ {
+  "id": "img-02",
+  "title": "时差 · 独立叙事游戏",
+  "cover": "assets/images-yyc/frame-shicha.webp",
+  "tag": "PROJECT"
+ },
+ {
+  "id": "img-03",
+  "title": "绿源鉴 · 主界面",
+  "cover": "assets/images-yyc/project-esg.webp",
+  "tag": "PROJECT"
+ },
+ {
+  "id": "img-04",
+  "title": "绿源鉴 · 首页",
+  "cover": "assets/images-yyc/case-esg-hero.webp",
+  "tag": "CASE"
+ },
+ {
+  "id": "img-05",
+  "title": "四个 Agent",
+  "cover": "assets/images-yyc/case-esg-agents.webp",
+  "tag": "CASE"
+ },
+ {
+  "id": "img-06",
+  "title": "证据链",
+  "cover": "assets/images-yyc/case-esg-trace.webp",
+  "tag": "CASE"
+ },
+ {
+  "id": "img-11",
+  "title": "达摩院 AI 训练师 · 高级",
+  "cover": "assets/images-yyc/cert-damo-adv.webp",
+  "tag": "CERT"
+ },
+ {
+  "id": "img-12",
+  "title": "达摩院 AI 训练师 · 初级",
+  "cover": "assets/images-yyc/cert-damo-jun.jpg",
+  "tag": "CERT"
+ },
+ {
+  "id": "img-13",
+  "title": "重庆两江摇滚半马",
+  "cover": "assets/images-yyc/cert-marathon.jpg",
+  "tag": "LIVE"
+ },
+ {
+  "id": "img-14",
+  "title": "优秀国旗护旗手",
+  "cover": "assets/images-yyc/cert-guard.webp",
+  "tag": "CERT"
+ },
+ {
+  "id": "img-15",
+  "title": "国旗护卫队",
+  "cover": "assets/images-yyc/photo-guard.jpg",
+  "tag": "LIVE"
+ },
+ {
+  "id": "img-16",
+  "title": "村晚主持",
+  "cover": "assets/images-yyc/photo-host.webp",
+  "tag": "LIVE"
+ },
+ {
+  "id": "photo-18",
+  "title": "团旗合影",
+  "cover": "assets/images-yyc/group-flag.webp",
+  "tag": "LIVE"
+ },
+ {
+  "id": "photo-19",
+  "title": "重庆两江摇滚半马 · 完赛",
+  "cover": "assets/images-yyc/marathon.webp",
+  "tag": "LIVE"
+ },
+ {
+  "id": "photo-20",
+  "title": "升旗仪式",
+  "cover": "assets/images-yyc/flag-raise.webp",
+  "tag": "LIVE"
+ }
+]

@@ -1,0 +1,53 @@
+/* ============================================================
+   foundation.css · 骨架层
+   设计令牌 / reset / 排版基线 / 版心
+   加载顺序：本文件在最前，后面才是组件样式
+   ============================================================ */
+/* ---------- 1. 设计令牌（Design Tokens） ---------- */
+        :root {
+            --bg-page: #f7f4ee;
+            --bg-card: #ffffff;
+            --text-primary: #111111;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
+            --accent-color: #0e7490;
+            --border-color: #e0dbd0;
+            --bg-muted: #f2efe8;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition: all 0.3s ease;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding: 1rem 0.5rem;
+            overflow-x: hidden;
+        }
+        a { color: var(--text-primary); text-decoration: none; border-bottom: 1px solid var(--border-color); transition: var(--transition); }
+        a:hover { color: var(--accent-color); border-color: var(--accent-color); }
+
+        .container { max-width: 900px; margin: 0 auto; position: relative; }
+
+
+        /* 字号梯度（沿用现值，供后续统一引用） */
+        :root {
+            --fs-xs: 0.75rem;  --fs-sm: 0.875rem; --fs-base: 1rem;
+            --fs-lg: 1.05rem;  --fs-xl: 1.25rem;  --fs-2xl: 2.2rem;
+            --fs-display: clamp(2rem, 5vw, 3.2rem);
+            /* 间距梯度（4px 基准） */
+            --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+            --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+            /* 版心 */
+            --container: 900px;
+            /* 纸张与墨色（浅色默认，深色由 theme-dark 覆盖） */
+            --paper: #f7f4ee; --ink: #141414; --line: #e0dbd0;
+            --mono: "Space Mono", ui-monospace, Consolas, monospace;
+        }
+

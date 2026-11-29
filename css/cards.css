@@ -1,0 +1,125 @@
+/* ============================================================
+   首屏横向卡片 · 独立组件
+   一套规则说清：背景 / 环境色 / 文案（光源由照片提供）
+   不依赖任何 .window-block / .scene-bg 旧样式
+   ============================================================ */
+
+.card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 80vw;
+  max-width: 380px;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0f14;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
+  isolation: isolate;
+  transition: box-shadow .4s ease, transform .4s ease;
+}
+.card[onclick] { cursor: pointer; }
+.card[onclick]:hover { box-shadow: 0 18px 46px rgba(0, 0, 0, .28); transform: translateY(-2px); }
+
+/* 两层：底图 / 环境光（光源在照片里，不再另画太阳） */
+.card__bg {
+  position: absolute; inset: 0; z-index: 0;
+  background-size: 108% auto;      /* 留出视差余量 */
+  background-position: 50% 74%;    /* y 固定在 74%，地平线不动 */
+  background-repeat: no-repeat;
+  will-change: filter, background-position;
+}
+.card__amb {
+  position: absolute; inset: 0; z-index: 1;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  will-change: background-color, opacity;
+}
+
+
+/* 文案层 */
+.card__body {
+  position: relative; z-index: 5;
+  height: 100%;
+  padding: 2.5rem 2rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.card__kicker {
+  font-family: var(--yyc-mono);
+  font-size: .78rem; font-weight: 600; letter-spacing: .02em;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .7);
+}
+.card__title-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-top: 1.4rem;
+}
+.card__icon { width: 26px; height: 26px; flex: none; fill: #fff; transition: fill .2s linear; }
+.card__title {
+  margin: 0;
+  font-size: 2.2rem; font-weight: 900; line-height: 1.2; letter-spacing: -1px;
+  color: #fff;
+  transition: color .2s linear;
+}
+.card__cta {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: .95rem; font-weight: 700; color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .7);
+}
+
+/* 磁带标记：时间码 + 侧脊 */
+
+/* 空位卡（AIGC 筹备中） */
+.card--empty { cursor: default; }
+.card--empty .card__title { color: rgba(255, 255, 255, .78); }
+.card__soon {
+  font-family: var(--yyc-mono); font-size: 10px; letter-spacing: .2em;
+  color: rgba(255, 255, 255, .7);
+  border: 1px dashed rgba(255, 255, 255, .4);
+  border-radius: 999px; padding: 3px 10px;
+}
+
+
+
+/* 移动端：卡片收窄 */
+@media (max-width: 640px) {
+  .card { width: 78vw; max-width: 330px; }
+  .card__body { padding: 2rem 1.5rem; }
+  .card__title { font-size: 1.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card__bg { transition: none; }
+}
+
+/* 打印：卡片改成静态网格，去掉光效层 */
+@media print {
+  .skills-grid.horizontal-track { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; transform: none !important; width: 100% !important; gap: 8pt !important; }
+  .card { width: auto !important; max-width: none !important; aspect-ratio: auto !important; background: #222 !important; box-shadow: none !important; }
+  .card__body { padding: 12pt !important; }
+}
+
+/* ============ 光斑：锚在照片里太阳/月亮的位置，不另画圆盘 ============ */
+.card__glow{
+  position: absolute; z-index: 2;
+  left: var(--gx, 50%); top: var(--gy, 30%);
+  width: 46%; aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(var(--gs, 1));
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle,
+      rgba(255, 246, 224, .55) 0%,
+      rgba(255, 220, 170, .28) 26%,
+      rgba(255, 190, 130, .10) 52%,
+      transparent 72%);
+  mix-blend-mode: screen;
+  opacity: var(--go, .8);
+  will-change: opacity, transform, left;
+}
+
+/* 筹备中：给一个时间预期，比光秃秃的"筹备中"更像在做事 */
+.card__soon i{
+  font-style: normal;
+  color: rgba(255,255,255,.45);
+  letter-spacing: .14em;
+}
+.card__soon i::before{ content: " · "; }

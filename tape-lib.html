@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#08090c" />
+<title>磁带库 · 鄢雨辰</title>
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261130a">
+<link rel="stylesheet" href="css/tape-lib.css?v=20261130a">
+</head>
+<body>
+
+<header class="top">
+  <a href="index.html">← 主界面</a>
+  <span class="top__right"><span><span class="top__k">LIBRARY</span> / 16 CUTS</span>
+    <button class="bgm" id="bgmBtn" type="button" aria-pressed="false" title="播放音乐">♪</button>
+    <button class="bgm bgm--info" id="bgmInfo" type="button" aria-label="音乐版权" title="音乐版权">©</button></span>
+</header>
+
+<section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__row">
+    <div class="hero__art"><img src="" alt=""></div>
+    <div class="hero__meta">
+      <div class="hero__label">SIDE A · NOW IN ROTATION</div>
+      <h1 class="hero__t">载入中…</h1>
+      <p class="hero__sub">—</p>
+    </div>
+  </div>
+  <div class="hero__acts">
+    <a class="btn btn--solid" href="tape-shelf.html">▶ 3D 磁带库 · 按住穿行</a>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec__head">
+    <h2 class="sec__t">最近整理</h2>
+    <span class="sec__k">RECENT · 08</span>
+  </div>
+  <div class="row"></div>
+</section>
+
+<section class="sec">
+  <div class="sec__head">
+    <h2 class="sec__t">画布</h2>
+    <span class="sec__k">INFINITE · 17</span>
+  </div>
+  <div class="canvas" id="canvasRoot" role="region" aria-label="磁带无限画布，按住拖拽，双指缩放">
+    <div class="canvas__vp"><div class="canvas__stage"></div></div>
+    <p class="canvas__hint">按住拖拽 · 双指缩放 · 点击看大图</p>
+  </div>
+</section>
+
+<nav class="tabbar" aria-label="分区">
+  <a class="tab is-on" href="#"><span class="tab__i" aria-hidden="true"></span>库</a>
+  <a class="tab" href="tape-shelf.html"><span class="tab__i" aria-hidden="true"></span>3D</a>
+  <a class="tab" href="index.html"><span class="tab__i" aria-hidden="true"></span>母带</a>
+</nav>
+
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true">
+  <button class="viewer__x" id="viewerX" type="button" aria-label="关闭">✕</button>
+  <img id="viewerImg" alt="">
+  <p class="viewer__cap" id="viewerCap"></p>
+</div>
+
+<script src="js/tape-lib.js?v=20261130a" defer></script>
+<script src="js/audio.js?v=20261130a" defer></script>
+<script src="js/tape-canvas.js?v=20261130a" defer></script>
+</body>
+</html>

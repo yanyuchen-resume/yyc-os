@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cyber">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#080b0e" />
+<meta name="color-scheme" content="dark" />
+<title>无尽磁带库 · 鄢雨辰</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b0e'/%3E%3Ctext x='32' y='43' font-size='34' font-family='monospace' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3E▶%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261130a">
+<style>
+  :root{
+    --bg:#080b0e; --ink:#e8ecef; --dim:#8d99a6; --faint:#5b6672;
+    --cyan:#22d3ee; --line:rgba(255,255,255,.12);
+    --mono:"Space Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink); overflow:hidden;
+    font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    touch-action:none; user-select:none; -webkit-user-select:none;
+  }
+  #stage{position:fixed;inset:0;display:block;cursor:grab}
+  #stage.is-down{cursor:grabbing}
+
+  /* 顶部条 */
+  .bar{
+    position:fixed;top:0;left:0;right:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:16px max(18px,env(safe-area-inset-left)) 14px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--dim);
+    background:linear-gradient(rgba(8,11,14,.86),transparent);
+    pointer-events:none;
+  }
+  .bar a{pointer-events:auto;color:var(--dim);text-decoration:none;border-bottom:1px solid transparent;transition:.25s}
+  .bar a:hover{color:var(--cyan);border-color:var(--cyan)}
+  .bar__k{color:var(--cyan)}
+  .bar__right{display:flex;align-items:center;gap:14px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(34,211,238,.9)}
+
+  /* 底部读数 */
+  .hud{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+    padding:18px max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom));
+    background:linear-gradient(transparent,rgba(8,11,14,.9));
+    pointer-events:none;
+  }
+  .hud__k{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--faint)}
+  .hud__v{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--ink);margin-top:4px}
+  .hud__speed{width:120px;height:2px;background:rgba(255,255,255,.14);border-radius:2px;margin-top:8px;overflow:hidden}
+  .hud__speed i{display:block;height:100%;width:20%;background:var(--cyan);transition:width .2s linear}
+  .hud__hint{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--faint);text-align:right;line-height:1.9}
+
+  /* 加载 / 出错 */
+  .veil{
+    position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    background:var(--bg);transition:opacity .8s ease;
+    font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--dim);
+  }
+  .veil.is-gone{opacity:0;pointer-events:none}
+  .veil__bar{width:160px;height:1px;background:rgba(255,255,255,.12);margin-top:14px;overflow:hidden}
+  .veil__bar i{display:block;height:100%;width:0;background:var(--cyan);transition:width .4s ease}
+  .veil__box{text-align:center}
+  .err{max-width:420px;padding:0 24px;line-height:2;letter-spacing:.06em;color:var(--dim);font-family:inherit;font-size:13px;text-align:center}
+
+  /* 暗角 */
+  .vig{position:fixed;inset:0;z-index:5;pointer-events:none;
+    background:radial-gradient(circle at 50% 45%,transparent 42%,rgba(0,0,0,.72) 100%)}
+
+  @media (max-width:640px){ .hud__hint{display:none} }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="vig" aria-hidden="true"></div>
+
+<header class="bar">
+  <span><a href="tape-lib.html">← 返回磁带库</a></span>
+  <span class="bar__right">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="bar__right2"><span><span class="bar__k">TAPE LIBRARY</span> / YYC 2026</span>
+    <button class="bgm" id="bgmBtn" type="button" aria-pressed="false" title="播放音乐">♪</button>
+    <button class="bgm bgm--info" id="bgmInfo" type="button" aria-label="音乐版权" title="音乐版权">©</button></span>
+  </span>
+</header>
+
+<footer class="hud">
+  <div>
+    <div class="hud__k">REEL POSITION</div>
+    <div class="hud__v" id="pos">00:00:00</div>
+    <div class="hud__speed" aria-hidden="true"><i id="speedBar"></i></div>
+  </div>
+  <div class="hud__hint">
+    按住加速 · 松开滑行<br>
+    左右拖拽转头 · 滚轮调速<br>
+    <span id="tapeCount">—</span> 盘磁带在库里
+  </div>
+</footer>
+
+
+<div class="veil" id="veil">
+  <div class="veil__box">
+    <div id="veilText">正在倒带…</div>
+    <div class="veil__bar"><i id="veilBar"></i></div>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./assets/library/vendor/three.module.js" } }
+</script>
+<script type="module" src="js/tape-shelf.js?v=20261130a"></script>
+<script src="js/audio.js?v=20261130a"></script>
+</body>
+</html>
