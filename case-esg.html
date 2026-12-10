@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="cyber" data-mode="ultra">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#050510" />
-<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#f7f4ee" />
+<meta name="color-scheme" content="light" />
 <meta name="format-detection" content="telephone=no" />
 <meta name="description" content="绿源鉴工程手记：把「生成一份 ESG 分析」改成「校对一份 ESG 报告」——四个 Agent 其实是一次调用、没有页码的结论不进报告、断网也要能出结论、留一格「无法判定」。写的是取舍和代价，不是功能清单。" />
 <meta name="author" content="YYC.STUDIO" />
 <link rel="canonical" href="https://www.yycos.com.cn/case-esg.html" />
 <title>绿源鉴 · 工程手记 — 鄢雨辰 / YYC.STUDIO</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050510'/%3E%3Ctext x='32' y='43' font-size='36' font-family='monospace' font-weight='700' fill='%2306B6D4' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f4ee'/%3E%3Ctext x='32' y='43' font-size='36' font-family='monospace' font-weight='700' fill='%230e7490' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="meta/apple-touch-icon.png" sizes="180x180" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="绿源鉴 · 工程手记" />
@@ -22,8 +22,9 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="assets/fonts/subset/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/subset/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261130a">
-<link rel="stylesheet" href="style.css?v=20261130a">
+<link rel="stylesheet" href="css/tokens.css?v=20261209f">
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261209f">
+<link rel="stylesheet" href="style.css?v=20261209f">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,19 +36,9 @@
   "inLanguage": "zh-CN"
 }
 </script>
-<script>
-/* 主题跟随母带：读同一把 localStorage 键，不引入任何脚本依赖 */
-(function () {
-  try {
-    var t = localStorage.getItem('yyc-theme');
-    if (t === 'light' || t === 'retro' || t === 'cyber') {
-      document.documentElement.setAttribute('data-theme', t);
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', t === 'light' ? '#F8F9FA' : (t === 'retro' ? '#FFFBEF' : '#050510'));
-    }
-  } catch (e) {}
-})();
-</script>
+
+<link rel="stylesheet" href="css/page-fx.css?v=20261209f" />
+<script src="js/theme.js?v=20261209f"></script>
 </head>
 <body>
 
@@ -100,7 +91,7 @@
 
       <p>
         正文第三页写「单位产值碳排放同比下降 12%」；翻到附表 7，绝对排放量比上一年高，因为产量涨了 17%。
-        两句话都不假，甚至互相解释得很合理。但放在一起，它说明这家企业的「下降」不是减排减出来的，是分母变大的结果。
+        两句话都不假，甚至互相解释得很合理。但放在一起，这家企业的「下降」来自分母变大，跟减排没什么关系。
         这才是漂绿最典型的样子：没有一句谎话，只是把有利的那个口径放在正文，把不利的那个放在附注。
       </p>
 
@@ -125,7 +116,7 @@
       </p>
 
       <p>
-        所以我停了两周，把要做的事重新拆了一遍。最后拆出来的不是「生成」，是「校对」：
+        所以我停了两周，把要做的事重新拆了一遍。最后我做的是校对，不是生成。
         校对有四件事，读、找、核、写。前三件都是笨功夫，只有最后一件需要文笔。
       </p>
 
@@ -166,7 +157,7 @@
           </div>
           <div>
             <dt>代价</dt>
-            <dd>对外说「四个智能体在开会」，是包装。真实情况是「一个模型被要求分四步说话」；「检索」那一步也是模型自己在说已召回，不是真去查了库。这一条我写在这里，是因为它迟早会被人问。</dd>
+            <dd>对外说「四个智能体在开会」，是包装。真实情况是「一个模型被要求分四步说话」；「检索」那一步也是模型自己在说已召回，不是真去查了库。这一条迟早会被人问，我先写在这。</dd>
           </div>
           <div>
             <dt>后来</dt>
@@ -185,7 +176,7 @@
           </div>
           <div>
             <dt>理由</dt>
-            <dd>这个场景最怕的不是漏，是「看着对但没处核」。一条无法复核的高风险结论，比没有这条结论更糟——因为它会让整份报告失去可信度。</dd>
+            <dd>这个场景最怕的不是漏，是看着对、却没处核。一条无法复核的高风险结论，比没有这条结论更糟。它会把整份报告的可信度一起带走。</dd>
           </div>
           <div>
             <dt>代价</dt>
@@ -212,7 +203,7 @@
           </div>
           <div>
             <dt>代价</dt>
-            <dd>本地规则很笨，容易误报，只能抓最硬的矛盾。它不是「降级版 AI」，是一张不会挂的检查表。</dd>
+            <dd>本地规则很笨，容易误报，只能抓最硬的矛盾。它是一张不会挂的检查表，谈不上智能。</dd>
           </div>
           <div>
             <dt>意外收获</dt>
@@ -227,7 +218,7 @@
         <dl class="cs-dec__rows">
           <div>
             <dt>做法</dt>
-            <dd>风险定四档，其中一档是证据不足。四档不是「低中高极高」四等分，是三条判断加一个出口。</dd>
+            <dd>风险定四档，其中一档是证据不足。四档里有三条判断，剩下的那格留给证据不足。</dd>
           </div>
           <div>
             <dt>理由</dt>
@@ -264,7 +255,7 @@
       <img src="./assets/images-yyc/case-esg-hero.webp" alt="绿源鉴首页：一句主张、一个入口、一条扫描状态栏" width="1280" height="690" loading="lazy" decoding="async">
       <figcaption>
         <span class="cs-fig__n">FIG.01</span>
-        首屏只有一句主张、一个入口、一条状态栏。它不是网站，是工具——工具不需要说服你留下，只需要让你开始。
+        首屏只有一句主张、一个入口、一条状态栏。它不像网站，更像工具。工具不用说服你留下。
       </figcaption>
     </figure>
 
@@ -340,7 +331,7 @@
           <p class="cs-item__n">一</p>
           <div>
             <h3 class="cs-item__t">先做评测集，再调提示词</h3>
-            <p>我那阵子改提示词的流程是：改一版，找两三份报告试，觉得「嗯这下准了」，上线。这是最业余的地方。应该先攒三十份人工标注过的样本，每次改动跑一遍，看的是召回和误报，不是自己的手感。</p>
+            <p>我那阵子改提示词就是：改一版，找两三份报告试，觉得准了，上线。最业余的地方在这。应该先攒三十份人工标注的样本，每次改完跑一遍，看召回和误报。手感不算数。</p>
           </div>
         </div>
         <div class="cs-item">
@@ -377,8 +368,8 @@
       </ul>
 
       <p class="cs-close">
-        写这些不是为了显得诚实。是因为这个项目最值钱的部分不在它做对了什么，
-        而在它每一步都清楚地知道自己可能错在哪——这大概也是我做完它之后，最想带到下一个项目里的东西。
+        这些不是拿出来显得诚实。这个项目里我最满意的部分，是它每一步都写着自己可能错在哪。
+        慢一点，但下一个项目我还是这么干。
       </p>
     </div>
   </section>

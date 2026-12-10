@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-yyc-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#08090c" />
+<meta name="description" content="磁带落下来：用物理引擎让二十盘磁带从空中掉进你的屏幕，可拖、可拨、有音效。" />
+<title>磁带落下来 · 物理版</title>
+<link rel="stylesheet" href="css/tokens.css?v=20261209f">
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261209f" />
+<style>
+  :root{
+    --dim:var(--ink-3);            /* 颜色全部来自 css/tokens.css */
+    --mono:"Space Mono",ui-monospace,Consolas,monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; background:var(--paper); color:var(--ink); overflow:hidden;
+    font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-tap-highlight-color:transparent; }
+  canvas{ display:block; width:100%; height:100%; touch-action:none; }
+
+  .top{
+    position:fixed; top:0; left:0; right:0; z-index:10; pointer-events:none;
+    display:flex; align-items:center; justify-content:space-between; padding:12px 16px;
+  }
+  .top a, .top span{ pointer-events:auto; }
+  .top a{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--dim); text-decoration:none; }
+  .top a:hover{ color:var(--cyan); }
+  .top__k{ font-family:var(--mono); font-size:10px; letter-spacing:.22em; color:var(--cyan); }
+
+  .hint{
+    position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+    font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--dim);
+    pointer-events:none; white-space:nowrap;
+  }
+  .hint b{ color:var(--cyan); font-weight:400; }
+
+  .btns{ position:fixed; right:14px; bottom:16px; display:flex; gap:8px; z-index:10; }
+  .btns button{
+    font-family:var(--mono); font-size:10px; letter-spacing:.14em;
+    padding:8px 14px; border-radius:999px; cursor:pointer;
+    background:rgba(12,16,20,.8); border:1px solid rgba(255,255,255,.18);
+    color:var(--ink); transition:border-color .2s, color .2s;
+  }
+  .btns button:hover{ border-color:var(--cyan); color:var(--cyan); }
+</style>
+<link rel="stylesheet" href="css/page-fx.css?v=20261209f" />
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<header class="top">
+  <a href="tape-lib.html">← 返回磁带库</a>
+  <span class="top__k">TAPE DROP · PHYSICS</span>
+</header>
+
+<p class="hint" id="hint">推一下 <b>磁带</b>　·　左右拖动拨开</p>
+
+<div class="btns">
+  <button id="snd" type="button" aria-pressed="false">♪ 音效</button>
+  <button id="again" type="button">重新落一次</button>
+</div>
+
+<script src="assets/vendor/matter.min.js?v=20261209f"></script>
+<script>
+/* ============================================================
+   磁带落下来 · Matter.js 物理版
+   20 个磁带盒从上方落下，堆在底部。手指能拨、能推。
+   只做一件事：证明"物理"比"CSS 动画"更有手感。
+   ============================================================ */
+(function () {
+  'use strict';
+
+  if (typeof Matter === 'undefined') {
+    document.body.innerHTML = '<p style="color:#eef2f5;padding:40px;font-family:monospace">matter.js 未加载</p>';
+    return;
+  }
+  var Engine = Matter.Engine, Render = Matter.Render, Runner = Matter.Runner,
+      Bodies = Matter.Bodies, Composite = Matter.Composite, Mouse = Matter.Mouse,
+      MouseConstraint = Matter.MouseConstraint, Body = Matter.Body;
+
+  var cvs = document.getElementById('c');
+  var hint = document.getElementById('hint');
+  var W = window.innerWidth, H = window.innerHeight;
+
+  var engine = Engine.create({ constraintIterations: 1 });
+  engine.gravity.y = 1.1;
+
+  var render = Render.create({
+    canvas: cvs,
+    engine: engine,
+    options: {
+      width: W, height: H,
+      background: 'transparent',
+      wireframes: false,
+      pixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    }
+  });
+
+
+  /* ---------- 音效：全部现场合成，不加载任何音频文件 ---------- */
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx = null, master = null, soundOn = false;
+  var lastSfx = 0;
+
+  function initAudio() {
+    if (actx || !AC) return;
+    actx = new AC();
+    master = actx.createGain();
+    master.gain.value = 0.5;
+    master.connect(actx.destination);
+  }
+
+  /* 磁带落在桌上：短促的低频"嗒"，带一点塑料感 */
+  function sfxHit(strength, pan) {
+    if (!actx || !soundOn) return;
+    var now = actx.currentTime;
+
+    // 噪声层（塑料撞击的"沙"）
+    var dur = 0.09 + 0.06 * strength;
+    var buf = actx.createBuffer(1, Math.ceil(actx.sampleRate * dur), actx.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < d.length; i++) {
+      var t = i / d.length;
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.6);
+    }
+    var src = actx.createBufferSource(); src.buffer = buf;
+
+    var bp = actx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 900 + 2200 * strength;
+    bp.Q.value = 1.1;
+
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.16 + 0.22 * strength, now + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    var p = actx.createStereoPanner ? actx.createStereoPanner() : null;
+    if (p) { p.pan.value = pan || 0; }
+
+    src.connect(bp); bp.connect(g);
+    if (p) { g.connect(p); p.connect(master); } else { g.connect(master); }
+    src.start(now); src.stop(now + dur);
+
+    // 低频"咚"，让撞击有重量
+    var osc = actx.createOscillator();
+    var og = actx.createGain();
+    osc.type = 'sine';
+    var f0 = 150 + 90 * strength;
+    osc.frequency.setValueAtTime(f0, now);
+    osc.frequency.exponentialRampToValueAtTime(f0 * 0.45, now + 0.12);
+    og.gain.setValueAtTime(0.0001, now);
+    og.gain.exponentialRampToValueAtTime(0.1 + 0.16 * strength, now + 0.01);
+    og.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+    osc.connect(og); og.connect(master);
+    osc.start(now); osc.stop(now + 0.16);
+  }
+
+  /* 拖动时的摩擦声：循环噪声 + 带通，音量随磁带速度走 */
+  var rub = { src: null, gain: null, filter: null, on: false };
+
+  function rubStart() {
+    if (!actx || !soundOn || rub.on) return;
+    var sr = actx.sampleRate, len = Math.floor(sr * 1.2);
+    var buf = actx.createBuffer(1, len, sr);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    var src = actx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+
+    var f = actx.createBiquadFilter();
+    f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = 0.7;
+
+    var g = actx.createGain();
+    g.gain.value = 0.0001;
+
+    src.connect(f); f.connect(g); g.connect(master);
+    src.start();
+    rub = { src: src, gain: g, filter: f, on: true };
+  }
+
+  function rubSet(v) {                     // v: 0..1 速度
+    if (!rub.on || !actx) return;
+    var target = soundOn ? 0.0001 + 0.05 * v : 0.0001;
+    rub.gain.gain.setTargetAtTime(target, actx.currentTime, 0.06);
+    rub.filter.frequency.setTargetAtTime(1800 + 2600 * v, actx.currentTime, 0.08);
+  }
+
+  function rubStop() {
+    if (!rub.on || !actx) return;
+    var g = rub.gain, src = rub.src;
+    g.gain.setTargetAtTime(0.0001, actx.currentTime, 0.05);
+    setTimeout(function () { try { src.stop(); } catch (e) {} }, 260);
+    rub = { src: null, gain: null, filter: null, on: false };
+  }
+
+  /* 抓取时的一声轻响 */
+  function sfxGrab() {
+    if (!actx || !soundOn) return;
+    var now = actx.currentTime;
+    var osc = actx.createOscillator(), g = actx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(760, now);
+    osc.frequency.exponentialRampToValueAtTime(1180, now + 0.06);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.05, now + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+    osc.connect(g); g.connect(master);
+    osc.start(now); osc.stop(now + 0.1);
+  }
+
+  var COLORS = ['#22d3ee', '#0e7490', '#e88f4f', '#9484dd', '#5ec6ea', '#e9f1f4'];
+  var LABELS = ['ESG 风控', '时差', '文字', '3D_LAB', '磁带库', '证书', '合影', '半马'];
+
+  var SPINE = 6;            // 磁带脊宽
+  var BW = 118, BH = 74;    // 磁带盒尺寸
+
+  function buildWalls() {
+    var t = 60;
+    return [
+      Bodies.rectangle(W / 2, H + t / 2, W * 3, t, { isStatic: true, render: { visible: false } }),
+      Bodies.rectangle(-t / 2, H / 2, t, H * 3, { isStatic: true, render: { visible: false } }),
+      Bodies.rectangle(W + t / 2, H / 2, t, H * 3, { isStatic: true, render: { visible: false } })
+    ];
+  }
+
+  function makeTape(x, y, i) {
+    var color = COLORS[i % COLORS.length];
+    var label = LABELS[i % LABELS.length];
+    var b = Bodies.rectangle(x, y, BW, BH, {
+      restitution: 0.32,
+      friction: 0.55,
+      frictionAir: 0.02,
+      density: 0.0016,
+      chamfer: { radius: 5 },
+      angle: (Math.random() - 0.5) * 0.5,
+      render: { fillStyle: 'rgba(16,20,26,0.97)', strokeStyle: 'rgba(255,255,255,0.18)', lineWidth: 1 }
+    });
+    b.plugin = { color: color, label: label, kind: 'tape' };
+    return b;
+  }
+
+  var tapes = [];
+  function drop() {
+    tapes.forEach(function (b) { Composite.remove(engine.world, b); });
+    tapes = [];
+    var n = 20;
+    for (var i = 0; i < n; i++) {
+      var x = W * (0.12 + 0.76 * Math.random());
+      var y = -120 - i * 90 - Math.random() * 120;
+      var b = makeTape(x, y, i);
+      tapes.push(b);
+      Composite.add(engine.world, b);
+    }
+  }
+
+  // 画磁带盒（不用 Matter 自带绘制，自己画得更像磁带）
+  Matter.Events.on(engine, 'collisionStart', function (ev) {
+    var now = performance.now();
+    if (now - lastSfx < 42) return;            // 42ms 内只响一次，防止爆音
+    var best = 0, px = W / 2;
+    ev.pairs.forEach(function (pr) {
+      var v = Math.max(pr.bodyA.speed, pr.bodyB.speed);
+      if (v > best) { best = v; px = pr.bodyA.position.x; }
+    });
+    if (best < 1.2) return;                    // 太轻不响
+    lastSfx = now;
+    var strength = Math.min(1, best / 9);
+    var pan = Math.max(-0.9, Math.min(0.9, (px / W) * 2 - 1));
+    sfxHit(strength, pan);
+  });
+
+  Matter.Events.on(render, 'afterRender', function () {
+    var ctx = render.context;
+    /* 摩擦声随速度变化 */
+    if (rub.on && mc.body) rubSet(Math.min(1, mc.body.speed / 12));
+    tapes.forEach(function (b) {
+      var w = BW, h = BH;
+      ctx.save();
+      ctx.translate(b.position.x, b.position.y);
+      ctx.rotate(b.angle);
+
+      // 盒体
+      ctx.beginPath();
+      roundRect(ctx, -w / 2, -h / 2, w, h, 5);
+      ctx.fillStyle = 'rgba(16,20,26,0.97)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.18)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // 色脊
+      ctx.fillStyle = b.plugin.color;
+      ctx.globalAlpha = .9;
+      ctx.fillRect(-w / 2, -h / 2 + 6, SPINE, h - 12);
+      ctx.globalAlpha = 1;
+
+      // 两个卷轴
+      ctx.strokeStyle = 'rgba(255,255,255,.3)';
+      [-1, 1].forEach(function (s) {
+        ctx.beginPath();
+        ctx.arc(s * w * 0.2, -h * 0.12, h * 0.15, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // 标签
+      ctx.fillStyle = 'rgba(238,242,245,.92)';
+      ctx.font = '700 12px "Noto Sans SC", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(b.plugin.label, -w / 2 + SPINE + 8, h * 0.22);
+
+      ctx.fillStyle = b.plugin.color;
+      ctx.font = '400 8px "Space Mono", monospace';
+      ctx.fillText('SIDE A', -w / 2 + SPINE + 8, h * 0.36);
+
+      ctx.restore();
+    });
+  });
+
+  function roundRect(c, x, y, w, h, r) {
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  // 鼠标/触摸
+  var mouse = Mouse.create(render.canvas);
+  var mc = MouseConstraint.create(engine, {
+    mouse: mouse,
+    constraint: { stiffness: 0.12, render: { visible: false } }
+  });
+
+  // 抓住磁带时轻响（浏览器要求先有手势才能出声）
+  Matter.Events.on(mc, 'startdrag', function () {
+    if (!soundOn) return;
+    initAudio();
+    if (actx && actx.state === 'suspended') actx.resume();
+    sfxGrab();
+    rubStart();
+  });
+  Matter.Events.on(mc, 'enddrag', function () { rubStop(); });
+  Composite.add(engine.world, mc);
+  render.mouse = mouse;
+
+  // 不滚动页面
+  mouse.element.removeEventListener('wheel', mouse.mousewheel);
+  mouse.element.removeEventListener('DOMMouseScroll', mouse.mousewheel);
+
+  function start() {
+    Composite.add(engine.world, buildWalls());
+    drop();
+    Render.run(render);
+    Runner.run(Runner.create(), engine);
+  }
+
+  // 尺寸变化：重建墙
+  window.addEventListener('resize', function () {
+    W = window.innerWidth; H = window.innerHeight;
+    render.options.width = W; render.options.height = H;
+    render.canvas.width = Math.floor(W * render.options.pixelRatio);
+    render.canvas.height = Math.floor(H * render.options.pixelRatio);
+    Composite.clear(engine.world, false);
+    Composite.add(engine.world, buildWalls());
+    drop();
+  });
+
+  var sndBtn = document.getElementById('snd');
+  try { soundOn = localStorage.getItem('yyc-tapedrop-snd') === '1'; } catch (e) {}
+  function paintSnd() {
+    sndBtn.textContent = soundOn ? '♪ 音效开' : '♪ 音效关';
+    sndBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    sndBtn.style.color = soundOn ? 'var(--cyan)' : '';
+    sndBtn.style.borderColor = soundOn ? 'var(--cyan)' : '';
+  }
+  paintSnd();
+  sndBtn.addEventListener('click', function () {
+    soundOn = !soundOn;
+    try { localStorage.setItem('yyc-tapedrop-snd', soundOn ? '1' : '0'); } catch (e) {}
+    if (soundOn) { initAudio(); if (actx && actx.state === 'suspended') actx.resume(); }
+    paintSnd();
+    hint.style.opacity = '0';
+  });
+
+  document.getElementById('again').addEventListener('click', function () {
+    drop();
+    hint.style.opacity = '0';
+    if (soundOn) { initAudio(); if (actx && actx.state === 'suspended') actx.resume(); sfxGrab(); }
+  });
+
+  // 首次交互后隐藏提示
+  render.canvas.addEventListener('pointerdown', function () { hint.style.opacity = '0'; }, { once: true });
+
+  start();
+})();
+</script>
+</body>
+</html>

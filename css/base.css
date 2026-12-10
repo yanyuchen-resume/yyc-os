@@ -272,8 +272,8 @@
             .hero-flog { font-size: 2.8rem; }
             .hero-intro { font-size: 1.15rem; }
             .skills-grid.horizontal-track { gap: 3rem; padding: 0 2rem 2rem 2rem; }
-            .window-block { max-width: 380px; }
-            .edu-item { flex-direction: row; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;}
+
+
         }
 
         @media print {
@@ -284,8 +284,8 @@
             .scroll-pin-wrapper { height: auto !important; margin-top: 2rem !important; }
             .scroll-pin-sticky { position: static !important; overflow: visible !important; }
             .skills-grid.horizontal-track { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 1rem !important; width: 100% !important; padding: 0 !important; transform: none !important; }
-            .window-block { width: auto !important; max-width: none !important; aspect-ratio: auto !important; background: #333 !important; }
-            .panorama-layer { display: none !important; }
+
+
             .academic-card { border: 1px solid #ddd; }
             .dark-portfolio-container { background-color: white !important; color: black !important; box-shadow: none !important; border: 1px solid #ddd; }
             .dp-number { -webkit-text-stroke: 1.5px black !important; }

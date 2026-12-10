@@ -1,0 +1,38 @@
+/* ============================================================
+   页面转场（View Transitions）
+   同源多页跳转时，浏览器自动做淡入淡出。
+   支持的浏览器生效；不支持就普通跳转，不影响任何功能。
+   ============================================================ */
+
+@view-transition{
+  navigation: auto;
+}
+
+/* 旧页面：轻微下沉 + 淡出 */
+::view-transition-old(root){
+  animation: page-out .22s cubic-bezier(.4, 0, 1, 1) both;
+}
+/* 新页面：从下方 8px 淡入 */
+::view-transition-new(root){
+  animation: page-in .3s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes page-out{
+  to{ opacity:0; transform:translateY(-6px); }
+}
+@keyframes page-in{
+  from{ opacity:0; transform:translateY(8px); }
+}
+
+/* 顶栏固定，别跟着转场抖 */
+::view-transition-old(root) .top,
+::view-transition-new(root) .top,
+::view-transition-old(root) .cs-bar,
+::view-transition-new(root) .cs-bar{
+  animation:none;
+}
+
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-old(root),
+  ::view-transition-new(root){ animation:none; }
+}

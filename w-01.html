@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f4ee" />
+<title>编译一场灰蓝色的雨 — 鄢雨辰</title>
+<meta name="description" content="一首关于深夜写代码的诗。" />
+<meta property="og:title" content="编译一场灰蓝色的雨" />
+<meta property="og:type" content="article" />
+<link rel="preload" href="assets/fonts/subset/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=20261209f">
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261209f" />
+<link rel="stylesheet" href="css/writing.css?v=20261209f" />
+<link rel="stylesheet" href="css/page-fx.css?v=20261209f" />
+<script src="js/theme.js?v=20261209f"></script>
+</head>
+<body>
+<div class="read-prog" aria-hidden="true"><i id="readBar"></i></div>
+
+<header class="top">
+  <a href="writing.html">← 目录</a>
+  <span class="top__k">WRITING · 1/04</span>
+</header>
+
+<div class="wrap">
+  <article class="art">
+    <header class="art-head">
+      <div class="art-k">01 · 诗歌</div>
+      <h1 class="art-h1">编译一场灰蓝色的雨</h1>
+      <div class="art-meta">2026.11.20 · 鄢雨辰 · 金融科技 01 班</div>
+    </header>
+    <div class="poem-body">《编译一场灰蓝色的雨》
+
+我只有一台发烫的电脑，
+风扇转着，像一台不肯睡的旧服务器。
+深夜，我用几行笨拙的JavaScript，
+下一场只属于我的、灰蓝色的雨。
+
+我向AI要一个完美的组件。
+它给我一块钢，很亮，没有体温。
+它不懂低饱和的薄雾，
+不懂那些空着的地方——是我留的，不是它漏的。
+它算不出我为什么在循环里死磕。
+
+键盘噼啪响。室友睡得很沉。
+我盯着红色报错，一个一个补，
+像缝一件只有自己懂的旧衣裳。
+
+直到某一次点击，所有逻辑忽然跑通，
+那场雨终于落下来，落在她的剪影上。
+我没有跟任何人说，
+只是把最后一处空白留下。
+
+代码没有情绪。
+写它的人，也没有——
+只是我舍不得关掉那个页面。</div>
+    <div class="poem-sign">鄢雨辰 · 金融科技 01 班</div>
+  </article>
+
+  <nav class="pager">
+    
+    <a href="w-02.html">02 创作手记 →</a>
+  </nav>
+
+  <nav class="foot">
+    <a href="writing.html">← 回到目录</a>
+    <a href="index.html">主界面 ↗</a>
+    <a href="system.html">设计语言 ↗</a>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('readBar'); if(!bar) return;
+  var raf=0;
+  function upd(){
+    if(raf) return; raf=requestAnimationFrame(function(){
+      raf=0; var h=document.documentElement;
+      var max=h.scrollHeight-h.clientHeight;
+      bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0).toFixed(4)+')';
+    });
+  }
+  addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
+<script>
+/* 键盘翻页：← / J 上一篇，→ / K 下一篇 */
+(function(){
+  var prev=null, next='w-02.html';
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t=e.target.tagName;
+    if (t==='INPUT'||t==='TEXTAREA') return;
+    var k=e.key.toLowerCase();
+    if ((k==='arrowleft'||k==='j') && prev) { location.href=prev; }
+    if ((k==='arrowright'||k==='k') && next) { location.href=next; }
+  });
+})();
+</script>
+</body>
+</html>

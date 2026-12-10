@@ -1,0 +1,76 @@
+/* ============================================================
+   打印专用：把首页打成一份简历
+   屏幕上 .print-sheet 完全不显示；打印时只显示它，其余全部隐藏。
+   内容改这里，不动页面本身。
+   ============================================================ */
+
+.print-sheet { display: none; }
+
+@media print {
+  @page { size: A4; margin: 14mm 15mm; }
+
+  /* 先把整页藏掉 */
+  body > * { display: none !important; }
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    color: #000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 再放出简历 */
+  body > .print-sheet {
+    display: block !important;
+    font-family: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 10pt;
+    line-height: 1.62;
+    color: #111;
+  }
+
+  .ps-head { border-bottom: 1.2pt solid #111; padding-bottom: 6pt; margin-bottom: 10pt; }
+  .ps-name{
+    font-size: 21pt; font-weight: 900; letter-spacing: .12em; line-height: 1.1;
+  }
+  .ps-role{ font-size: 10.5pt; font-weight: 700; margin-top: 4pt; }
+  .ps-contact{ font-size: 8.6pt; color: #333; margin-top: 5pt; line-height: 1.7; }
+
+  .ps-sec{ margin-top: 9pt; break-inside: avoid; }
+  .ps-sec > h2{
+    font-size: 10.5pt; font-weight: 900; letter-spacing: .16em;
+    margin: 0 0 5pt; padding-bottom: 2pt;
+    border-bottom: .6pt solid #999;
+  }
+
+  .ps-item{ margin-bottom: 6pt; break-inside: avoid; }
+  .ps-item__top{
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10pt;
+    font-size: 10pt;
+  }
+  .ps-item__name{ font-weight: 900; }
+  .ps-item__meta{ font-size: 8.6pt; color: #444; white-space: nowrap; }
+  .ps-item ul{ margin: 2pt 0 0 0; padding-left: 12pt; }
+  .ps-item li{ font-size: 9.4pt; color: #222; margin: 1pt 0; }
+
+  .ps-plain{ font-size: 9.6pt; color: #222; margin-top: 2pt; }
+
+  .ps-links{
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2pt 16pt;
+    font-size: 9pt; color: #222;
+  }
+
+  a{ color: #111 !important; text-decoration: none; }
+}
+
+/* 打印版专属：二维码 + 一行提示 */
+.ps-qr{
+  display: flex; align-items: center; gap: 8pt;
+  margin: 0 0 6pt;
+}
+.ps-qr img{
+  display: block; width: 22mm; height: 22mm;
+  image-rendering: pixelated;
+}
+.ps-qr span{
+  font-size: 8.6pt; color: #444; letter-spacing: .04em;
+}

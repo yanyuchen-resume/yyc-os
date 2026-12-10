@@ -1,0 +1,144 @@
+/* ============================================================
+   令牌层 —— 全站唯一的颜色来源
+   所有页面只引用这里的变量；任何页面都不再写死颜色。
+   加一个主题 = 在这里加一段变量，不改任何组件样式。
+   ============================================================ */
+
+/* ---------- 浅色（默认） ---------- */
+:root,
+html[data-yyc-theme="light"]{
+  color-scheme: light;
+
+  /* 纸张与墨 */
+  --paper:#f7f4ee;
+  --paper-2:#f2efe8;
+  --paper-3:#e9e4d8;
+  --ink:#14181c;
+  --ink-2:#3d424a;
+  --ink-3:#8a8f98;
+
+  /* 分隔与强调 */
+  --line:#e0dbd0;
+  --cyan:#0e7490;
+  --red:#c8412b;
+
+  /* 页面底纹：浅色用最初那套 40px 细网格 */
+  --grid-line:rgba(20,24,28,.026);
+  --paper-texture:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  --paper-texture-size:64px 64px;
+  --page-glow:
+    radial-gradient(circle at 18% 12%, rgba(14,116,144,.05), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(14,116,144,.04), transparent 46%);
+
+  /* 组件语义色 */
+  --card-bg:rgba(255,255,255,.55);      /* 半透明白卡（纸底上的浮层） */
+  --card-bg-solid:#ffffff;              /* 不透明白卡 */
+  --card-line:var(--line);
+
+  --chrome-bg:linear-gradient(rgba(247,244,238,.96), rgba(247,244,238,.72) 70%, transparent);
+  --chrome-bar:rgba(247,244,238,.94);   /* 底部导航条 */
+  --chrome-ink:#5f6a75;
+
+  --canvas-bg:#efece4;                  /* 磁带库无限画布底板 */
+  --viewer-bg:rgba(247,244,238,.97);
+
+  --solid-bg:var(--ink);                /* 实心按钮 */
+  --solid-fg:var(--paper);
+  --solid-hover-bg:var(--cyan);
+  --solid-hover-fg:#ffffff;
+
+  --tcard-bg:linear-gradient(180deg,#ffffff 0%, #f4f1ea 100%);
+  --tcard-ink:#14181c;
+}
+
+/* ---------- 深色 ---------- */
+html[data-yyc-theme="dark"]{
+  color-scheme: dark;
+
+  --paper:#0f1318;
+  --paper-2:#141a21;
+  --paper-3:#1b222b;
+  --ink:#eef2f5;
+  --ink-2:#b9c2cc;
+  --ink-3:#7d8792;
+
+  --line:#242c35;
+  --cyan:#22d3ee;
+  --red:#e4674f;
+
+  /* 深色：青色发丝线围出的方格（不填色） */
+  --paper-texture:
+    linear-gradient(to right, rgba(34,211,238,.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34,211,238,.22) 1px, transparent 1px);
+  --paper-texture-size:96px 96px;
+  --page-glow:
+    radial-gradient(circle at 18% 12%, rgba(34,211,238,.12), transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(34,211,238,.08), transparent 50%);
+
+  --card-bg:rgba(255,255,255,.04);
+  --card-bg-solid:#141a21;
+  --card-line:var(--line);
+
+  --chrome-bg:linear-gradient(rgba(8,9,12,.92), rgba(8,9,12,.5) 70%, transparent);
+  --chrome-bar:rgba(10,12,15,.92);
+  --chrome-ink:#9aa4ae;
+
+  --canvas-bg:#06080b;
+  --viewer-bg:rgba(8,10,12,.96);
+
+  --solid-bg:#f1f3f5;
+  --solid-fg:#08090c;
+  --solid-hover-bg:var(--cyan);
+  --solid-hover-fg:#04121a;
+
+  --tcard-bg:linear-gradient(180deg,#14181f 0%, #0e1218 100%);
+  --tcard-ink:#eef2f5;
+}
+
+
+/* ---------- 旧变量名 → 别名（base.css / theme-dark.css 还在这套名字上） ---------- */
+:root,
+html[data-yyc-theme="light"]{
+  --bg-page:var(--paper);
+  --bg-card:var(--card-bg-solid);
+  --bg-muted:var(--paper-2);
+  --text-primary:var(--ink);
+  --text-secondary:var(--ink-2);
+  --text-tertiary:var(--ink-3);
+  --accent-color:var(--cyan);
+  --border-color:var(--line);
+}
+html[data-yyc-theme="dark"]{
+  --bg-page:var(--paper);
+  --bg-card:var(--card-bg-solid);
+  --bg-muted:var(--paper-2);
+  --text-primary:var(--ink);
+  --text-secondary:var(--ink-2);
+  --text-tertiary:var(--ink-3);
+  --accent-color:var(--cyan);
+  --border-color:var(--line);
+}
+
+/* ---------- 页面底纹与基调（全站一致） ---------- */
+html{
+  background-color:var(--paper);
+}
+body{
+  background-color:var(--paper);
+  color:var(--ink);
+  background-image:var(--paper-texture);
+  background-size:var(--paper-texture-size);
+  background-attachment:fixed;
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:var(--page-glow);
+}
+::selection{ background:color-mix(in srgb, var(--cyan) 22%, transparent); }
+
+/* 打印一律白底黑字 */
+@media print{
+  html, body{ background:#fff !important; color:#000 !important; background-image:none !important; }
+}

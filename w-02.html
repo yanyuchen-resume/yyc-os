@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f4ee" />
+<title>《时差》：把一段遗憾做成能点的东西 — 鄢雨辰</title>
+<meta name="description" content="一个大一学生把一段遗憾做成可交互网页的创作手记。" />
+<meta property="og:title" content="《时差》：把一段遗憾做成能点的东西" />
+<meta property="og:type" content="article" />
+<link rel="preload" href="assets/fonts/subset/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=20261209f">
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261209f" />
+<link rel="stylesheet" href="css/writing.css?v=20261209f" />
+<link rel="stylesheet" href="css/page-fx.css?v=20261209f" />
+<script src="js/theme.js?v=20261209f"></script>
+</head>
+<body>
+<div class="read-prog" aria-hidden="true"><i id="readBar"></i></div>
+
+<header class="top">
+  <a href="writing.html">← 目录</a>
+  <span class="top__k">WRITING · 2/04</span>
+</header>
+
+<div class="wrap">
+  <article class="art">
+    <header class="art-head">
+      <div class="art-k">02 · 创作手记</div>
+      <h1 class="art-h1">《时差》：把一段遗憾做成能点的东西</h1>
+      <div class="art-meta">2026.11.20 · 约 2100 字 · 读完 7 分</div>
+    </header>
+    <p>刚读金融科技大一的时候，我对“数智”的认知还停留在课本的名词解释。我总觉得数字技术离普通人很远，直到无数个夜晚对着浏览器敲代码，一点点捣鼓出网页小游戏《时差》，我才慢慢意识到，自己的想法是真的可以靠代码落地的。</p>
+    <p>最开始做这个项目，只是想把一段心里放不下的遗憾，做成能交互的网页。名字叫《时差》，说的不是地理。同一条走廊，同一个晚上，两个人的表却越走越远。很多话我没有直接说，塞进了物件里。走廊的栏杆，一张没做完的作业。点开来，才看得见她当时没说的话。</p>
+    <p>真正动手才知道，现实和设想差得很远。HTML 布局经常错位，CSS 调出来的颜色达不到我想要的那种薄雾感，JS 逻辑更是频繁报错。有时候就一个不起眼的小 bug，我要耗两三个小时反复排查。那阵子专业课要啃会计学、政治经济学，剩下的课余时间几乎都砸在了前端调试和项目复盘上。</p>
+    <p>我经常用 AI 辅助写代码，但很快发现，它总自作主张，乱改我定好的排版逻辑，甚至凭空捏造剧情。后来我还试着用它做更复杂的工程。我发现 AI 算得快，但它有个毛病：会为了“看起来完整”，去掩盖信息的断层。</p>
+    <p>为了框住它，我学着仔细写提示词，把审美标准和限制条件一条条写清楚。我甚至在复盘里逼着 AI 学会“留白”——如果找不到原文证据，宁可输出“无法判定”，也不许它顺着上下文瞎编。一个会说“不知道”的工具，才值得被信任。我后来还做了二周目：那四条藏起来的话，第一遍玩的人看不见，要再点一次同一个物件，才会浮出来。</p>
+    <p>身边不少同学在讨论，AI 会不会把创作替代掉。但在无数个调 Bug 的夜晚里，我的感受不太一样。AI 可以秒出代码，可它抓不住我想要的那种留白式的遗憾，也体会不到故事背后的情绪。</p>
+    <p>大一的日子并不轻松。好几次熬到深夜，宿舍其他人都睡熟了，只有屏幕的蓝光映在桌面上，键盘敲得噼啪响。我也会反问自己，花这么多时间折腾一个小游戏、改几十遍提示词，到底值不值得。可等到某一瞬间，所有代码终于跑通，或者某个原本会胡言乱语的模型终于乖乖输出了“无法判定”。那种踏实的成就感很难说清楚。</p>
+    <p>调交互逻辑的时候，我总想起会计课的账——借方贷方要对平，我这边是状态要能对得上。拆需求、跟 AI 反复对齐，这些笨功夫大概以后还用得上。我没有等现成成果，一台电脑，也够安放自己零碎的想法。</p>
+    <p>数智变革落到我身上，就是报错弹窗，和反复微调页面配色的那些夜晚。</p>
+    <p>现在我还在继续打磨这个项目，之后打算整理成开源代码，让同样喜欢前端、愿意自己动手的人 clone 下来就能跑。游戏停在最后那个输入框上，光标一直闪，我没有替她写下那句回复。</p>
+
+    <section class="spec">
+      <div class="spec__k">《时差》项目档案 · V3.7</div>
+      <dl>
+      <div><dt>类型</dt><dd>双向视角 · 校园情感叙事</dd></div>
+      <div><dt>结构</dt><dd>7 天双线 + 二周目</dd></div>
+      <div><dt>碎片池</dt><dd>26 条（主线 18 / 隐藏 8）</dd></div>
+      <div><dt>真结局</dt><dd>收集率 ≥ 20 条解锁</dd></div>
+      <div><dt>游玩时长</dt><dd>主线 20 分钟 / 全收集 45+</dd></div>
+      <div><dt>技术</dt><dd>原生 HTML / CSS / JS · 无框架</dd></div>
+      </dl>
+      <div class="spec__dl">
+        <a href="assets/docs/shicha-design-v3.7.pdf" download>↓ 下载《时差》设计纲要（PDF · 2 页）</a>
+      </div>
+    </section>
+  </article>
+
+  <nav class="pager">
+    <a href="w-01.html">← 01 诗歌</a>
+    <a href="w-03.html">03 开发记录 →</a>
+  </nav>
+
+  <nav class="foot">
+    <a href="writing.html">← 回到目录</a>
+    <a href="index.html">主界面 ↗</a>
+    <a href="system.html">设计语言 ↗</a>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('readBar'); if(!bar) return;
+  var raf=0;
+  function upd(){
+    if(raf) return; raf=requestAnimationFrame(function(){
+      raf=0; var h=document.documentElement;
+      var max=h.scrollHeight-h.clientHeight;
+      bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0).toFixed(4)+')';
+    });
+  }
+  addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
+<script>
+/* 键盘翻页：← / J 上一篇，→ / K 下一篇 */
+(function(){
+  var prev='w-01.html', next='w-03.html';
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t=e.target.tagName;
+    if (t==='INPUT'||t==='TEXTAREA') return;
+    var k=e.key.toLowerCase();
+    if ((k==='arrowleft'||k==='j') && prev) { location.href=prev; }
+    if ((k==='arrowright'||k==='k') && next) { location.href=next; }
+  });
+})();
+</script>
+</body>
+</html>

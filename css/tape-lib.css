@@ -1,21 +1,22 @@
 /* 磁磁带库 · 库页（参考 Folia 的 Lattice 拼图墙 + jetisteam 的库结构） */
 :root{
-  --bg:#08090c; --bg-2:#0d0f13; --card:#14171c;
-  --ink:#f1f3f5; --dim:#9aa4ae; --faint:#5f6a75;
-  --accent:#22d3ee; --line:rgba(255,255,255,.08);
+  /* 颜色全部来自 css/tokens.css，这里只放本页排版变量 */
+  --dim:var(--ink-2); --faint:var(--ink-3);
+  --accent:var(--cyan);
   --mono:"Space Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
   --safe-b:env(safe-area-inset-bottom,0px);
+  --spring:cubic-bezier(.34,1.56,.64,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+body{background:var(--paper);color:var(--ink);font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   -webkit-font-smoothing:antialiased;padding-bottom:calc(72px + var(--safe-b))}
 img{display:block;max-width:100%}
 
 /* 顶栏 */
 .top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
   gap:14px;padding:14px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim);
-  background:linear-gradient(rgba(8,9,12,.92),rgba(8,9,12,.5) 70%,transparent);backdrop-filter:blur(8px)}
+  background:var(--chrome-bg);backdrop-filter:blur(8px)}
 .top a{color:var(--dim);text-decoration:none}
 .top a:hover{color:var(--accent)}
 .top__k{color:var(--accent)}
@@ -26,8 +27,7 @@ img{display:block;max-width:100%}
   background:radial-gradient(circle at 30% 20%,rgba(34,211,238,.22),transparent 60%),
              radial-gradient(circle at 80% 0%,rgba(124,58,237,.18),transparent 55%);filter:blur(20px)}
 .hero__row{display:flex;gap:16px;align-items:flex-end;position:relative}
-.hero__art{width:132px;flex:none;border-radius:8px;overflow:hidden;border:1px solid var(--line);
-  box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
+
 .hero__meta{min-width:0}
 .hero__label{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--accent)}
 .hero__t{font-size:clamp(22px,5.4vw,30px);font-weight:900;letter-spacing:-.03em;line-height:1.2;margin:6px 0 8px}
@@ -37,8 +37,8 @@ img{display:block;max-width:100%}
   font-size:13.5px;border:1px solid var(--line);color:var(--ink);text-decoration:none;
   transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,background .25s}
 .btn:hover{transform:translateY(-1px);border-color:var(--accent);color:var(--accent)}
-.btn--solid{background:var(--ink);color:#08090c;border-color:var(--ink)}
-.btn--solid:hover{background:var(--accent);border-color:var(--accent);color:#04121a}
+.btn--solid{background:var(--solid-bg);color:var(--solid-fg);border-color:var(--solid-bg)}
+.btn--solid:hover{background:var(--solid-hover-bg);border-color:var(--solid-hover-bg);color:var(--solid-hover-fg)}
 
 /* 区块头 */
 .sec{padding:22px 0 4px}
@@ -50,19 +50,11 @@ img{display:block;max-width:100%}
 .row{display:flex;gap:12px;overflow-x:auto;padding:2px 18px 8px;scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
-.mini{flex:0 0 auto;width:108px;scroll-snap-align:start;text-decoration:none;color:inherit}
-.mini:hover .mini__art img{transform:scale(1.05)}
+
+
 
 /* Lattice 拼图墙：照 Folia 的 12×8 块模板排，12 格/块，块间无缝 */
-.lattice{
-  --pitch: min(calc((100vw - 24px) / 12), 62px);
-  display:grid;
-  grid-template-columns:repeat(12, var(--pitch));
-  grid-auto-rows:var(--pitch);
-  gap:5px;
-  padding:0 12px 26px;
-  justify-content:center;
-}
+
 .tile{position:relative;overflow:hidden;border-radius:0;background:#0f1216;cursor:pointer;
   transition:filter .3s ease}
 .tile img{width:100%;height:100%;object-fit:cover;display:block;
@@ -76,7 +68,7 @@ img{display:block;max-width:100%}
 
 /* 底部导航 */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;
-  padding:8px 10px calc(8px + var(--safe-b));background:rgba(10,12,15,.92);
+  padding:8px 10px calc(8px + var(--safe-b));background:var(--chrome-bar);
   border-top:1px solid var(--line);backdrop-filter:blur(14px)}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;
   font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--faint);text-decoration:none}
@@ -89,22 +81,22 @@ img{display:block;max-width:100%}
 .viewer.on{display:flex}
 .viewer img{max-height:100%;max-width:min(100%,520px);border-radius:10px;border:1px solid var(--line)}
 .viewer__x{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font-size:17px;cursor:pointer}
+  border:1px solid var(--card-line);background:var(--card-bg-solid);color:var(--ink);font-size:17px;cursor:pointer}
 .viewer__cap{position:absolute;left:0;right:0;bottom:20px;text-align:center;
-  font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.7)}
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-2)}
 
 @media (min-width:720px){
   .hero{padding:100px 28px 30px}
-  .lattice{grid-template-columns:repeat(10,1fr);grid-auto-rows:74px;padding:6px 20px 24px}
+
   .sec__head,.row{padding-left:28px;padding-right:28px}
-  .mini{width:132px}
+
 }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} html{scroll-behavior:auto} }
 
 /* ============ 无限画布（替换拼图墙） ============ */
 .canvas{
   position:relative;height:clamp(420px,64vh,660px);margin-top:6px;
-  overflow:hidden;background:#06080b;
+  overflow:hidden;background:var(--canvas-bg);
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
 }
@@ -116,7 +108,7 @@ img{display:block;max-width:100%}
 .canvas.is-active .canvas__stage{transform:scale(calc(var(--zoom,1) * .78))}
 
 .canvas__item{position:absolute;top:0;left:0;margin:0;overflow:hidden;
-  border-radius:8px;background:#0d1216;border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;background:var(--card-bg-solid);border:1px solid var(--card-line);
   box-shadow:0 22px 46px -28px rgba(0,0,0,.95);will-change:transform;
   transition:border-color .3s ease,box-shadow .3s ease}
 .canvas__item img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
@@ -159,3 +151,73 @@ img{display:block;max-width:100%}
 }
 .bgm-panel.is-open{ opacity:1; transform:translate(-50%,0); pointer-events:auto; }
 .bgm-panel strong{ color:#22d3ee; letter-spacing:.16em; }
+
+/* ============ 走带动效（纯 SVG + CSS，不引动画库） ============ */
+.reels{ display:block; width:min(280px,70vw); height:auto; margin:22px 0 4px; overflow:visible; }
+.reels circle,
+.reels path{ fill:none; stroke:var(--cyan); stroke-width:1.4; opacity:.55; }
+.reels__left,
+.reels__right{ transform-box:fill-box; transform-origin:center; }
+.reels__left{ animation:reel-spin 2.6s linear infinite; }
+.reels__right{ animation:reel-spin 3.4s linear infinite reverse; }
+.reels__tape{ opacity:.28; stroke-dasharray:4 6; animation:tape-run 1.1s linear infinite; }
+.reels__tape--b{ animation-duration:1.6s; animation-direction:reverse; opacity:.18; }
+@keyframes reel-spin{ to{ transform:rotate(360deg); } }
+@keyframes tape-run{ to{ stroke-dashoffset:-20; } }
+@media (prefers-reduced-motion:reduce){
+  .reels__left,.reels__right,.reels__tape{ animation:none; }
+}
+
+/* ============ 最近整理：卡片化（对齐 ESG 封套卡） ============ */
+.row{ display:grid; gap:22px; grid-template-columns:1fr; max-width:720px; }
+
+.tcard{
+  padding:18px; border-radius:16px;
+  background:var(--tcard-bg);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 30px 60px -46px rgba(0,0,0,.9);
+}
+.tcard__shot{
+  border-radius:10px; overflow:hidden; background:#0b0e12;
+  aspect-ratio:16 / 10;
+}
+.tcard__shot img{ width:100%; height:100%; object-fit:cover; display:block; }
+.tcard__meta{
+  margin:16px 0 10px; font-family:var(--mono); font-size:10px;
+  letter-spacing:.14em; color:rgba(226,232,240,.5); line-height:1.9;
+}
+.tcard__t{
+  font-size:clamp(22px,4.6vw,32px); font-weight:900; line-height:1.25;
+  letter-spacing:-.02em; color:#eef2f5; margin-bottom:16px;
+}
+.tcard__acts{ display:flex; flex-wrap:wrap; gap:10px; }
+.tcard__btn{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:10px 20px; border-radius:999px; font-size:13.5px; font-weight:700;
+  text-decoration:none; cursor:pointer;
+  background:transparent; color:#eef2f5;
+  border:1px solid rgba(255,255,255,.22);
+  transition:transform .45s var(--spring), border-color .25s, color .25s, background .25s;
+}
+.tcard__btn:hover{ transform:translateY(-2px); border-color:var(--cyan); color:var(--cyan); }
+.tcard__btn--solid{ background:var(--cyan); border-color:var(--cyan); color:#06222a; }
+.tcard__btn--solid:hover{ color:#06222a; filter:brightness(1.08); }
+
+
+@media (prefers-reduced-motion:reduce){
+  .tcard__btn{ transition:none; }
+}
+
+/* 单张封套卡：更大、更居中，一屏就讲完 */
+.tcard--solo{ padding:20px; }
+.tcard--solo .tcard__shot{ aspect-ratio:4 / 3; }
+.tcard--solo .tcard__t{ font-size:clamp(26px,5.4vw,38px); margin-bottom:20px; }
+.tcard--solo .tcard__meta{ margin-top:18px; }
+
+/* 底部导航图标：圆点，选中填色，别像空复选框 */
+.tab__i{ width:16px; height:16px; border-radius:50%; border:1.5px solid currentColor; opacity:.55;
+  transition:opacity .2s, background .2s; }
+.tab.is-on .tab__i{ opacity:1; background:currentColor; }
+
+/* 区块头只有右侧标记时：靠右，别顶在最左 */
+.sec__head--bare{ justify-content:flex-end; margin-bottom:10px; }

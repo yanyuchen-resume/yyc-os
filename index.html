@@ -18,19 +18,22 @@
     <link rel="preload" href="assets/fonts/subset/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/subset/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/subset/space-mono-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261130a">
+    <link rel="stylesheet" href="css/tokens.css?v=20261209f">
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261209f">
     <link rel="preload" as="image" href="assets/images-yyc/cover-morning.webp">
     <link rel="preload" as="image" href="assets/images-yyc/cover-noon.webp">
     <link rel="preload" as="image" href="assets/images-yyc/cover-dusk.webp">
     <link rel="preload" as="image" href="assets/images-yyc/cover-night.webp">
-    <link rel="stylesheet" href="css/foundation.css?v=20261130a">
-    <link rel="stylesheet" href="css/base.css?v=20261130a">
-    <link rel="stylesheet" href="css/ai-portfolio.css?v=20261130a">
-    <link rel="stylesheet" href="css/ppt-portfolio.css?v=20261130a">
-    <link rel="stylesheet" href="css/media-portfolio.css?v=20261130a">
-    <link rel="stylesheet" href="css/cards.css?v=20261130a">
-    <link rel="stylesheet" href="css/yyc.css?v=20261130a">
-    <link rel="stylesheet" href="css/theme-dark.css?v=20261130a">
+    <link rel="stylesheet" href="css/foundation.css?v=20261209f">
+    <link rel="stylesheet" href="css/base.css?v=20261209f">
+    <link rel="stylesheet" href="css/ai-portfolio.css?v=20261209f">
+    <link rel="stylesheet" href="css/ppt-portfolio.css?v=20261209f">
+    <link rel="stylesheet" href="css/media-portfolio.css?v=20261209f">
+    <link rel="stylesheet" href="css/cards.css?v=20261209f">
+    <link rel="stylesheet" href="css/yyc.css?v=20261209f">
+    <link rel="stylesheet" href="css/theme-dark.css?v=20261209f">
+<link rel="stylesheet" href="css/print.css?v=20261209f">
+<link rel="stylesheet" href="css/page-fx.css?v=20261209f" />
 </head>
 <body>
 
@@ -47,19 +50,19 @@
 <div class="container">
     
     
-    <div class="toolbar no-print">
-    <button class="btn-print no-print" onclick="window.print()" title="打印或保存为PDF">
+    <div class="toolbar">
+    <button class="btn-print" onclick="window.print()" title="打印或保存为PDF">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
         <span class="print-text">导出 PDF</span>
     </button>
-    <button class="btn-print no-print" id="themeToggle" type="button" title="切换黑夜模式" aria-label="切换黑夜模式">
+    <button class="btn-print" id="themeToggle" type="button" title="切换黑夜模式" aria-label="切换黑夜模式">
         <svg id="iconMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
         <svg class="u-hidden" id="iconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
     </button>
 </div>
 
     <header class="hero">
-        <div class="hero-text-area">
+        <div>
 
             <div class="hero-tags hero-anim-item delay-1">
                 <span class="tag dark"><span class="tag-dot"></span> IDENTITY: SOLO_FULLSTACK</span>
@@ -79,6 +82,11 @@
             <p class="hero-intro hero-anim-item delay-4">
                 金融科技在读，<strong>单人全栈</strong>。这里放的是做完的东西。
             </p>
+            <nav class="hero-paths hero-anim-item delay-4" aria-label="快速入口">
+                <a href="w-04.html">55.67 分 · 一次答辩复盘</a>
+                <a href="esg.html">一件产品</a>
+                <a href="tape-lib.html">一座磁带库</a>
+            </nav>
         </div>
 
         <div class="scroll-pin-wrapper" id="pin-wrapper">
@@ -86,7 +94,7 @@
 
                 <div class="horizontal-track-container">
                     <div class="skills-grid horizontal-track" id="skills-track">
-    <article class="card card--night" data-bg="assets/images-yyc/cover-night.webp" onclick="openAIPage()">
+    <article class="card" data-bg="assets/images-yyc/cover-night.webp" onclick="openAIPage()">
         <div class="card__bg" aria-hidden="true"></div>
         <div class="card__amb" aria-hidden="true"></div>
         <div class="card__glow" style="--gx:66%;--gy:19%" aria-hidden="true"></div>
@@ -178,6 +186,7 @@
                     <div class="academic-label">主线 <em class="lab-en">FOCUS</em></div>
                     <div class="academic-value">一个人做完整个流程</div>
                 </div>
+
             </div>
         </section>
 
@@ -193,7 +202,7 @@
 
             <!-- 点击任意一个色块跳转至 作品页面顶部 -->
             <div class="dark-portfolio-container fade-in-up delay-100">
-                <div class="dp-item" data-hover-img="assets/images-yyc/frame-esg.webp" loading="lazy" onclick="openAIPage()">
+                <div class="dp-item" data-hover-img="assets/images-yyc/frame-esg.webp" loading="lazy" onclick="rememberScroll(this);location.href='esg.html'">
                     <div class="dp-trk">TRK 01 &nbsp;·&nbsp; SIDE A</div>
                     <div class="dp-number">01</div>
                     <div class="dp-text">
@@ -201,7 +210,7 @@
                         <div class="dp-en">ESG RISK ENGINE · RAG + FOUR-TIER GRADING</div>
                         <div class="dp-desc">一份 ESG 报告拆成四档风险，结论可回溯原文。</div>
                     </div>
-                    <div class="dp-date">2026.10 · 00:12:08</div>
+                    <div class="dp-date">2026.12 · 00:12:08</div>
                 </div>
 
                 <div class="dp-item" data-hover-img="assets/images-yyc/frame-shicha.webp" loading="lazy" onclick="openMediaPage()">
@@ -212,10 +221,10 @@
                         <div class="dp-en">INTERACTIVE FICTION · SOLO BUILT</div>
                         <div class="dp-desc">七天二十六条碎片，打两遍才见真结局。</div>
                     </div>
-                    <div class="dp-date">2026.9 · 00:07:04</div>
+                    <div class="dp-date">2026.11 · 00:07:04</div>
                 </div>
 
-                <div class="dp-item" onclick="location.href='writing.html'">
+                <div class="dp-item" onclick="rememberScroll(this);location.href='writing.html'">
                     <div class="dp-trk">TRK 03 &nbsp;·&nbsp; SIDE B</div>
                     <div class="dp-number">03</div>
                     <div class="dp-text">
@@ -301,7 +310,7 @@
                 <h2 class="academic-title u-mb-15">联系方式<span class="dot u-acc">。</span></h2>
 
                 <!-- 核心修改：精炼鸣谢文案 -->
-                <p class="portfolio-desc u-lead u-mb-25">
+                <p class="u-lead u-mb-25">
                     有活要交、有话要说，直接找我就行。工作日 10:00–22:00 在线；简历投递优先走邮箱。<br>
                     WeChat <strong>yyc3234900187</strong> &nbsp;·&nbsp; E-mail <strong>3234900187@qq.com</strong> &nbsp;·&nbsp; TEL <strong>183 2340 4877</strong>
                 </p>
@@ -356,7 +365,7 @@
 
 <!-- ================= 1. 作品专属展示页 ================= -->
 <div id="ai-portfolio-page">
-    <button class="btn-close-overlay" onclick="closeAIPage()">&lt; 返回简历</button>
+    <button class="btn-close-overlay" onclick="closeAIPage()">← 返回简历</button>
 
     <canvas id="matrix-canvas"></canvas>
 
@@ -364,7 +373,7 @@
 
     <div class="ai-hero-section">
         <div class="title-wrapper-ai">
-            <h1 class="glitch-text" data-text="作品">作品</h1>
+            <h2 class="glitch-text" data-text="作品">作品</h1>
             <p class="ai-subtitle-en">INTELLIGENT DEVELOPMENT LAB // 2026</p>
         </div>
     </div>
@@ -373,22 +382,23 @@
 
 <div class="ai-content-section">
         <div class="ai-project-card ai-fade-in">
-            <img src="assets/images-yyc/project-esg.webp" alt="绿源鉴 · ESG 漂绿风险扫描" class="ai-project-img">
-            <div class="ai-project-meta">四档冲突定级 · 每条结论带页码 · 14 页答辩演示 &nbsp;&nbsp;|&nbsp;&nbsp; 2026.10</div>
+            <img src="assets/images-yyc/project-esg.webp" alt="绿源鉴 · ESG 漂绿风险扫描" class="ai-project-img" loading="lazy" decoding="async">
+            <div class="ai-project-meta">四档冲突定级 · 每条结论带页码 · 单人全栈 &nbsp;&nbsp;|&nbsp;&nbsp; 省赛三等奖 &nbsp;&nbsp;|&nbsp;&nbsp; 2026.12</div>
             <h2 class="ai-project-title-en">绿源鉴 · ESG 漂绿风险扫描</h2>
             <div class="ai-project-acts">
                 <a class="ai-act ai-act--solid" href="https://esg-risk-scanner.netlify.app/" target="_blank" rel="noopener">线上演示 ↗</a>
+                <a class="ai-act" href="esg.html">作品页 ↗</a>
                 <a class="ai-act" href="case-esg.html">工程手记 ↗</a>
             </div>
         </div>
         
         
         <article class="ai-project-card ai-fade-in delay-100">
-        <div class="ai-project-meta">TAKE 02 &nbsp;·&nbsp; 项目负责人 &nbsp;&nbsp;|&nbsp;&nbsp; 2026 &nbsp;&nbsp;|&nbsp;&nbsp; 00:04:12:06</div>
+        <div class="ai-project-meta">TAKE 02 &nbsp;·&nbsp; 项目负责人 &nbsp;&nbsp;|&nbsp;&nbsp; 2026.11 &nbsp;&nbsp;|&nbsp;&nbsp; 省赛二等奖 &nbsp;&nbsp;|&nbsp;&nbsp; 00:04:12:06</div>
         <h3 class="ai-project-title-en">大学生数字经济创新应用大赛</h3>
         <p class="esg-take__desc">主导多智能体（Multi-Agent）协同架构设计，独立完成前端交互开发。调度多个 AI 智能体完成复杂数据检索，并统筹商业路演（BP 撰写 / 产品演示）。</p>
         <ul class="esg-take__tags"><li>多智能体</li><li>架构设计</li></ul>
-        <a class="esg-take__link" href="writing.html#fanpan">读这次答辩的复盘 ↗</a>
+        <a class="esg-take__link" href="w-04.html">读这次答辩的复盘 ↗</a>
     </article>
 
 </div>
@@ -399,7 +409,7 @@
 <!-- ================= 2. PPT设计者 专属展示页 ================= -->
 <div id="ppt-portfolio-page">
 
-    <button class="btn-close-ppt" onclick="closePPTPage()">&lt; 返回简历</button>
+    <button class="btn-close-ppt" onclick="closePPTPage()">← 返回简历</button>
 
         
 
@@ -416,7 +426,7 @@
 
         <div class="ink-text-container">
             <div class="ppt-top-en">VISUAL DESIGN &amp; PRESENTATION</div>
-            <h1 class="ppt-ink-text">PPT设计者</h1>
+            <h2 class="ppt-ink-text">PPT设计者</h1>
         </div>
         <div class="ppt-tags-wrapper">
             <div class="ppt-tag-card">证书 · 现场 · 报道</div>
@@ -535,20 +545,20 @@
             <div class="canvas-viewport">
             <!-- 16 张原始素材；循环副本由画布按实际展示尺寸补齐 -->
             <div class="infinite-canvas-container">
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-01.webp"><img src="assets/images-yyc/esg-slide-01.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-02.webp"><img src="assets/images-yyc/esg-slide-02.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-03.webp"><img src="assets/images-yyc/esg-slide-03.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-04.webp"><img src="assets/images-yyc/esg-slide-04.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-05.webp"><img src="assets/images-yyc/esg-slide-05.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-06.webp"><img src="assets/images-yyc/esg-slide-06.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-07.webp"><img src="assets/images-yyc/esg-slide-07.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-08.webp"><img src="assets/images-yyc/esg-slide-08.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-09.webp"><img src="assets/images-yyc/esg-slide-09.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-10.webp"><img src="assets/images-yyc/esg-slide-10.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-11.webp"><img src="assets/images-yyc/esg-slide-11.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-12.webp"><img src="assets/images-yyc/esg-slide-12.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-13.webp"><img src="assets/images-yyc/esg-slide-13.webp" loading="lazy" onerror="this.style.display='none'"></div>
-                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-14.webp"><img src="assets/images-yyc/esg-slide-14.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-01.webp"><img alt="ESG 答辩幻灯片 第1页" src="assets/images-yyc/esg-slide-01.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-02.webp"><img alt="ESG 答辩幻灯片 第2页" src="assets/images-yyc/esg-slide-02.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-03.webp"><img alt="ESG 答辩幻灯片 第3页" src="assets/images-yyc/esg-slide-03.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-04.webp"><img alt="ESG 答辩幻灯片 第4页" src="assets/images-yyc/esg-slide-04.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-05.webp"><img alt="ESG 答辩幻灯片 第5页" src="assets/images-yyc/esg-slide-05.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-06.webp"><img alt="ESG 答辩幻灯片 第6页" src="assets/images-yyc/esg-slide-06.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-07.webp"><img alt="ESG 答辩幻灯片 第7页" src="assets/images-yyc/esg-slide-07.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-08.webp"><img alt="ESG 答辩幻灯片 第8页" src="assets/images-yyc/esg-slide-08.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-09.webp"><img alt="ESG 答辩幻灯片 第9页" src="assets/images-yyc/esg-slide-09.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-10.webp"><img alt="ESG 答辩幻灯片 第10页" src="assets/images-yyc/esg-slide-10.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-11.webp"><img alt="ESG 答辩幻灯片 第11页" src="assets/images-yyc/esg-slide-11.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-12.webp"><img alt="ESG 答辩幻灯片 第12页" src="assets/images-yyc/esg-slide-12.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-13.webp"><img alt="ESG 答辩幻灯片 第13页" src="assets/images-yyc/esg-slide-13.webp" loading="lazy" onerror="this.style.display='none'"></div>
+                <div class="infinite-item" data-img="assets/images-yyc/esg-slide-14.webp"><img alt="ESG 答辩幻灯片 第14页" src="assets/images-yyc/esg-slide-14.webp" loading="lazy" onerror="this.style.display='none'"></div>
             </div>
             </div>
         </div>
@@ -564,7 +574,7 @@
 
 <!-- ================= 3. 自媒体创作者 专属展示页 ================= -->
 <div id="media-portfolio-page">
-    <button class="btn-close-media" onclick="closeMediaPage()">< 返回简历</button>
+    <button class="btn-close-media" onclick="closeMediaPage()">← 返回简历</button>
     <div class="media-hero-section">
         <div class="media-stage">
 
@@ -604,7 +614,7 @@
             <div class="media-text-wrapper">
                 <div class="media-top-en">INTERACTIVE FICTION</div>
                 <div class="media-ink-text-wrapper">
-                    <h1 class="media-ink-text">时差</h1>
+                    <h2 class="media-ink-text">时差</h1>
                 </div>
             </div>
         </div>
@@ -612,8 +622,8 @@
 
 
     <div class="media-content-section tf">
-        <div class="tf__k">INTERACTIVE FICTION · 2026</div>
-        <h1 class="tf__title">时差 · 独立叙事游戏</h1>
+        <div class="tf__k">INTERACTIVE FICTION · 2026.11</div>
+        <h2 class="tf__title">时差 · 独立叙事游戏</h1>
         <p class="tf__lede">同一条走廊，同一个晚上，两个人的表越走越远。7 天双线，26 条碎片。</p>
 
         <!-- 磁带卡 · 主封面 -->
@@ -676,13 +686,136 @@
 </div>
 
 <!-- 脚本逻辑 -->
-<script src="js/theme.js?v=20261130a" defer></script>
-<script src="js/main.js?v=20261130a" defer></script>
-<script src="js/cards.js?v=20261130a" defer></script>
-<script src="js/home.js?v=20261130a" defer></script>
-<script src="js/ai-portfolio.js?v=20261130a" defer></script>
-<script src="js/ppt-wall.js?v=20261130a" defer></script>
+<script src="js/theme.js?v=20261209f" defer></script>
+<script src="js/main.js?v=20261209f" defer></script>
+<script src="js/cards.js?v=20261209f" defer></script>
+<script src="js/home.js?v=20261209f" defer></script>
+<script src="js/ai-portfolio.js?v=20261209f" defer></script>
+<script src="js/ppt-wall.js?v=20261209f" defer></script>
 
-<script src="js/wall.js?v=20261130a" defer></script>
+<script src="js/wall.js?v=20261209f" defer></script>
+
+<!-- 打印专用简历：屏幕上不显示，Ctrl+P 时只输出这一块 -->
+<section class="print-sheet" aria-hidden="true">
+
+  <header class="ps-head">
+    <div class="ps-name">鄢雨辰</div>
+    <div class="ps-role">金融科技在读 · 前端 / AI 应用方向</div>
+    <div class="ps-contact">
+      18323404877 · 微信 yyc3234900187 · 3234900187@qq.com · 重庆·永川<br>
+      github.com/yanyuchen-resume · www.yycos.com.cn<br>
+      可实习时间：寒暑假全职 · 学期内每周 2–3 天 · 远程或重庆主城
+    </div>
+  </header>
+
+  <section class="ps-sec">
+    <h2>核心项目</h2>
+
+    <div class="ps-item">
+      <div class="ps-item__top">
+        <span class="ps-item__name">绿源鉴：ESG 漂绿风险智能风控系统</span>
+        <span class="ps-item__meta">独立全栈 · 2026.10 – 至今</span>
+      </div>
+      <ul>
+        <li>单人完成设计、前端、接口、部署全链路；Vercel Edge Functions 代理 DeepSeek，前端接 SSE 边生成边渲染，单份报告 3.4 秒返回结构化结果。</li>
+        <li>API Key 只存在服务端；弱网或接口异常时切本地正则引擎兜底，断网也能完整演示，页面不白屏。</li>
+        <li>场景是信贷审批：从长文本里定位“1.2 亿补税”这类前后冲突的信息，用 Prompt 约束压幻觉；人工核查约 3 个工作日的活压到 5 分钟，单份成本 0.8 元。</li>
+      </ul>
+    </div>
+
+    <div class="ps-item">
+      <div class="ps-item__top">
+        <span class="ps-item__name">YYC.OS 个人站点矩阵</span>
+        <span class="ps-item__meta">独立开发 · 2026.09 – 至今</span>
+      </div>
+      <ul>
+        <li>主站 + 6 个子站（3D 实验室、数字生命体、极客游戏厅、叙事游戏、商业接单等），Vercel 自动部署，首屏 HTML 43KB。</li>
+        <li>接单入口带限流防刷；设计令牌层统一主题，加一套配色不改组件样式。</li>
+      </ul>
+    </div>
+
+    <div class="ps-item">
+      <div class="ps-item__top">
+        <span class="ps-item__name">《时差》双视角叙事网页游戏</span>
+        <span class="ps-item__meta">独立开发中 · 2026.11 – 至今</span>
+      </div>
+      <ul>
+        <li>原生 JS 状态机 + JSON 数据解耦 + localStorage 存档，碎片收集驱动多结局，已有四章可玩。</li>
+        <li>二周目解锁隐藏内心戏，同一物件点两次才浮出第二层文本。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ps-sec">
+    <h2>比赛</h2>
+
+    <div class="ps-item">
+      <div class="ps-item__top">
+        <span class="ps-item__name">大学生数字经济创新应用大赛（项目负责人）</span>
+        <span class="ps-item__meta">省级二等奖 · 2026.11</span>
+      </div>
+      <ul>
+        <li>本科组 35 支队伍完成路演答辩，聚焦 ESG 漂绿风险识别方向。</li>
+      </ul>
+    </div>
+
+    <div class="ps-item">
+      <div class="ps-item__top">
+        <span class="ps-item__name">第二届全国人工智能应用创新大赛 · 重庆区域赛（单人队，无指导教师）</span>
+        <span class="ps-item__meta">省级三等奖 · 2026.11</span>
+      </div>
+      <ul>
+        <li>校赛 78 支队伍第 3 名晋级；省赛与重庆邮电大学、西南大学、重庆交通大学同组答辩池。负责多智能体方案设计、前端交互开发与路演答辩。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ps-sec">
+    <h2>教育</h2>
+    <div class="ps-item">
+      <div class="ps-item__top">
+        <span class="ps-item__name">重庆城市科技学院　金融科技（本科在读）</span>
+        <span class="ps-item__meta">2026.09 – 2030.06</span>
+      </div>
+      <div class="ps-plain">主修：程序设计基础、数据结构、Python 数据分析、经济学、会计学</div>
+    </div>
+  </section>
+
+  <section class="ps-sec">
+    <h2>技能</h2>
+    <ul class="ps-plain" style="padding-left:12pt;margin:2pt 0 0">
+      <li>AI 与后端：DeepSeek API、SSE 流式解析、Prompt 设计与防幻觉约束、Python</li>
+      <li>前端：原生 HTML/CSS/JS、Canvas 动效、响应式布局、设计令牌与主题系统</li>
+      <li>部署与交互：Vercel 自动化部署、Edge Functions、密钥隔离、JS 状态机、localStorage</li>
+      <li>学习中：React、TypeScript</li>
+    </ul>
+  </section>
+
+  <section class="ps-sec">
+    <h2>校园与实践</h2>
+    <ul class="ps-plain" style="padding-left:12pt;margin:2pt 0 0">
+      <li>国旗护卫队队员（出勤 100%，升旗零失误）；班级组织委员 / 团总支干事</li>
+      <li>半程马拉松 2 小时完赛（配速 5′41″），长期保持规律训练</li>
+    </ul>
+  </section>
+
+  <section class="ps-sec">
+    <h2>在线作品</h2>
+    <div class="ps-qr">
+      <img src="assets/generated/qr-site.webp" alt="扫码打开 www.yycos.com.cn" width="86" height="86">
+      <span>扫这个进站</span>
+    </div>
+    <div class="ps-links">
+      <span>主站终端　www.yycos.com.cn</span>
+      <span>ESG 风控系统　esg.yycos.com.cn</span>
+      <span>AI 赛博分身　ai.yycos.com.cn</span>
+      <span>3D 渲染专区　3d.yycos.com.cn</span>
+      <span>极客游戏厅　game.yycos.com.cn</span>
+      <span>时差 · 叙事游戏　shicha.yycos.com.cn</span>
+    </div>
+  </section>
+
+</section>
+
 </body>
 </html>

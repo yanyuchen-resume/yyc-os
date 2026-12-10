@@ -13,26 +13,24 @@
    ========================================================================== */
 
 :root {
-  --tape-paper: #f7f4ee;
+  --tape-paper: var(--paper);
   --tape-ink: #141414;
   --tape-line: #e0dbd0;
-  --tape-cyan: #0e7490;
+  --tape-cyan: var(--cyan);
   --tape-cyan-hi: #0891b2;
   --tape-mono: "Space Mono", ui-monospace, "SF Mono", Consolas, monospace;
 
   /* 自有设计 token：浅色默认值 */
   --yyc-ink: #16181c; --yyc-ink-2: #3d424a; --yyc-faint: #8a8f98;
-  --yyc-line: #e0dbd0; --yyc-paper: #f7f4ee; --yyc-paper-2: #f2efe8;
-  --yyc-cyan: #0e7490; --yyc-mono: "Space Mono", ui-monospace, Consolas, monospace;
+  --yyc-line: var(--line); --yyc-paper: var(--paper); --yyc-paper-2: var(--paper-2);
+  --yyc-cyan: var(--cyan); --yyc-mono: "Space Mono", ui-monospace, Consolas, monospace;
   --yyc-ease: cubic-bezier(.4, 0, .2, 1);
 
 }
 
 body {
   background-color: var(--tape-paper);
-  background-image:
-    radial-gradient(circle at 18% 12%, rgba(14, 116, 144, .05), transparent 42%),
-    radial-gradient(circle at 82% 78%, rgba(14, 116, 144, .04), transparent 46%);
+  /* 纹理与光晕都来自 css/tokens.css，这里不再覆盖 */
 }
 
 /* ---------- 强调色统一 ---------- */
@@ -115,7 +113,7 @@ body { counter-reset: trk; }
 
 /* ---------- 图片：轻微去饱和，像冲印过 ---------- */
 img { filter: saturate(.94) contrast(1.02); }
-.window-block img, .academic-card img { filter: saturate(.9) contrast(1.03) sepia(.04); }
+
 
 /* ---------- 磁带库入口 ---------- */
 .library-entry-section a,
@@ -136,18 +134,18 @@ footer, .footer {
 /* ---------- 暗色：磁带夜面 ---------- */
 html[data-yyc-theme="dark"] {
   --tape-paper: #0f1113;
-  --tape-ink: #f2f1ee;
+  --tape-ink: var(--ink);
   --tape-line: #26282c;
   --bg-muted: #15181b;
   --border-color: #26282c;
-  --accent-color: #22d3ee;
+  --accent-color: var(--cyan);
 }
 html[data-yyc-theme="dark"] body { background-color: var(--tape-paper); color: #e8e6e1; }
 html[data-yyc-theme="dark"] .academic-card { background: #14171a; border-color: #26282c; }
 html[data-yyc-theme="dark"] .academic-value,
 html[data-yyc-theme="dark"] .academic-title,
 html[data-yyc-theme="dark"] .hero-name,
-html[data-yyc-theme="dark"] .hero-flog { color: #f2f1ee; }
+html[data-yyc-theme="dark"] .hero-flog { color: var(--ink); }
 html[data-yyc-theme="dark"] .academic-tag span,
 html[data-yyc-theme="dark"] .academic-section::before,
 html[data-yyc-theme="dark"] .portfolio-section::before,
@@ -177,17 +175,7 @@ h1, h2, h3 { text-wrap: balance; }
 .academic-title, .hero-name { letter-spacing: -.035em; }
 p, li { text-wrap: pretty; }
 
-/* ---- 细网格底纹：像磁带盒内衬 ---- */
-body::before {
-  content: "";
-  position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background-image:
-    linear-gradient(to right, rgba(20, 20, 20, .028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 20, .028) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
-}
-.window-block, .academic-card, .hero-text-area { position: relative; z-index: 1; }
+
 
 /* ---- 卡片：时间码角标 + 齿孔 ---- */
 .skills-grid { counter-reset: tc; }
@@ -212,10 +200,7 @@ body::before {
 .academic-title .dot { color: var(--tape-cyan); }
 
 /* ---- 图片：胶片边 ---- */
-.window-block img, .ai-project-img, .cs-hero img {
-  outline: 1px solid rgba(255, 255, 255, .1);
-  outline-offset: -1px;
-}
+
 
 /* ---- 滚动条（桌面） ---- */
 @media (pointer: fine) {
@@ -248,23 +233,18 @@ footer.footer::before {
 
 /* ---- 暗色下修正 ---- */
 html[data-yyc-theme="dark"] {
-  body::before {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, .03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, .03) 1px, transparent 1px);
-  }
-  .academic-title { border-bottom-color: #f2f1ee; }
+  .academic-title { border-bottom-color: var(--ink); }
   ::-webkit-scrollbar-track { background: #0f1113; }
   ::-webkit-scrollbar-thumb { background: #2a2f36; border-color: #0f1113; }
-  footer.footer::before { background: repeating-linear-gradient(90deg, #f2f1ee 0 22px, transparent 22px 44px); opacity: .18; }
+  footer.footer::before { background: repeating-linear-gradient(90deg, var(--ink) 0 22px, transparent 22px 44px); opacity: .18; }
 }
 
 
 /* ────────── 2. 区块与工具类 ────────── */
 
 html[data-yyc-theme="dark"] {
-  --yyc-ink: #f2f1ee; --yyc-ink-2: #d6d5d1; --yyc-faint: #8b93a1;
-  --yyc-line: #262a32; --yyc-paper: #0e1014; --yyc-paper-2: #15181e; --yyc-cyan: #22d3ee;
+  --yyc-ink: var(--ink); --yyc-ink-2: var(--ink-2); --yyc-faint: var(--ink-3);
+  --yyc-line: #262a32; --yyc-paper: #0e1014; --yyc-paper-2: #15181e; --yyc-cyan: var(--cyan);
 }
 
 .wall {
@@ -342,9 +322,9 @@ html[data-yyc-theme="dark"] {
   font-size:13.5px;font-weight:600;text-decoration:none;color:#ffffff;
   background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.35);
   transition:border-color .25s,transform .25s,background .25s}
-.ai-act:hover{border-color:#22d3ee;color:#22d3ee;transform:translateY(-1px)}
-.ai-act--solid{background:#22d3ee;color:#04121a;border-color:#22d3ee;font-weight:800}
-.ai-act--solid:hover{background:#22d3ee;border-color:#22d3ee;color:#04121a}
+.ai-act:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-1px)}
+.ai-act--solid{background:var(--cyan);color:#04121a;border-color:var(--cyan);font-weight:800}
+.ai-act--solid:hover{background:var(--cyan);border-color:var(--cyan);color:#04121a}
 
 /* ============ 无限画布特效 ============ */
 .canvas-viewport { perspective: 1400px; perspective-origin: 50% 50%; }
@@ -408,8 +388,7 @@ html[data-yyc-theme="dark"] {
 .dp-item[role="link"]{ cursor: pointer; }
 .dp-item[role="link"]:hover{ background: rgba(255,255,255,.03); }
 .dp-number{ font-variant-numeric: tabular-nums; }
-.esg-stage .projector-rig{ position: relative; width: 100%; max-width: 320px; margin: 0 auto; }
-@media (max-width: 720px){ .esg-stage{ grid-template-columns: 1fr; text-align: center; } }
+
 
 /* ESG 页：比赛条目 */
 
@@ -438,7 +417,7 @@ html[data-yyc-theme="dark"] {
 .tf{ max-width: 1000px; margin: 0 auto; padding: 92px 20px 70px; }
 .tf__k{
   font-family: var(--yyc-mono); font-size: 10px; letter-spacing: .24em;
-  color: #22d3ee; margin-bottom: 12px;
+  color: var(--cyan); margin-bottom: 12px;
 }
 .tf__title{
   font-size: clamp(28px, 6.4vw, 50px); font-weight: 900; line-height: 1.12;
@@ -477,7 +456,7 @@ html[data-yyc-theme="dark"] {
   font-family: var(--yyc-mono); font-size: 13px; letter-spacing: .14em; color: #eef6f8;
   text-shadow: 0 2px 12px rgba(0,0,0,.9);
 }
-.tape__cap span{ color: #22d3ee; margin: 0 4px; }
+.tape__cap span{ color: var(--cyan); margin: 0 4px; }
 .tape__foot{
   display: flex; align-items: center; justify-content: space-between;
   padding: 12px 16px; border-top: 1px solid rgba(255,255,255,.08);
@@ -508,8 +487,8 @@ html[data-yyc-theme="dark"] {
   color: #f2f6f8; border: 1px solid rgba(255,255,255,.18);
   transition: border-color .25s, color .25s, background .25s, transform .25s;
 }
-.tf__btn:hover{ border-color: #22d3ee; color: #22d3ee; transform: translateY(-1px); }
-.tf__btn--solid{ background: #22d3ee; border-color: #22d3ee; color: #04121a; font-weight: 800; }
+.tf__btn:hover{ border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+.tf__btn--solid{ background: var(--cyan); border-color: var(--cyan); color: #04121a; font-weight: 800; }
 .tf__btn--solid:hover{ background: #fff; border-color: #fff; color: #04121a; }
 
 @media (max-width: 720px){
@@ -543,8 +522,8 @@ html[data-yyc-theme="dark"] {
   background-image: radial-gradient(circle, rgba(255,255,255,.28) 1.6px, transparent 1.8px);
   background-size: 12px 12px;
 }
-.elliptical-item > .perf--top{ top: 0; background-position: 4px 2px; }
-.elliptical-item > .perf--bot{ bottom: 0; background-position: 4px -2px; }
+
+
 
 /* ============ 足迹墙：磁带标签表单（跟随浅/深色） ============ */
 .tape-label-form{
@@ -684,9 +663,9 @@ html[data-yyc-theme="dark"] {
 
 /* ============ 首屏排版：不依赖具体字体度量 ============ */
 .hero-name{
-  font-size: clamp(2.8rem, 15vw, 7rem);
-  letter-spacing: -.03em;
-  line-height: 1.02;
+  font-size: clamp(3.4rem, 21vw, 9.5rem);   /* 名字就是要压场 */
+  letter-spacing: -.05em;
+  line-height: .92;
 }
 .tag-version{
   white-space: nowrap;
@@ -772,3 +751,113 @@ body{
   border-bottom: 1px solid transparent; transition: border-color .25s;
 }
 .esg-take__link:hover{ border-bottom-color: currentColor; }
+
+
+/* ============ 主题按钮：月亮转一圈变太阳 ============ */
+#themeToggle{
+  transition: transform .6s cubic-bezier(.34, 1.3, .5, 1),
+              background .3s ease, border-color .3s ease, color .3s ease;
+  will-change: transform;
+}
+#themeToggle.is-turning{ transform: rotate(360deg); }
+#themeToggle svg{
+  transition: opacity .22s ease;
+}
+/* 转的中间点，两个图标交换时有一次轻微的淡入 */
+#themeToggle.is-turning svg{ opacity: .55; }
+@media (prefers-reduced-motion: reduce){
+  #themeToggle{ transition: none; }
+  #themeToggle.is-turning{ transform: none; }
+}
+
+/* ============ 弹层：让深色页像是从纸上掀开的一层 ============ */
+/* ② 顶部一条纸色细线，切换时不再硬切 */
+#ai-portfolio-page::after,
+#ppt-portfolio-page::after,
+#media-portfolio-page::after{
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 30;
+  background: linear-gradient(90deg, var(--tape-paper) 0%, #cfcabf 50%, var(--tape-paper) 100%);
+  pointer-events: none;
+}
+
+/* ③ 三个弹层的返回按钮统一成磁带标签 */
+.btn-close-overlay,
+.btn-close-ppt,
+.btn-close-media{
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 18px);
+  left: calc(env(safe-area-inset-left, 0px) + 18px);
+  padding: 7px 12px;
+  font-family: var(--yyc-mono);
+  font-size: 10px; letter-spacing: .16em; line-height: 1.4;
+  color: #f7f4ee;
+  background: rgba(10, 12, 16, .66);
+  border: 1px solid rgba(247, 244, 238, .26);
+  border-radius: 2px;
+  cursor: pointer;
+  z-index: 30;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: color .22s ease, background .22s ease, border-color .22s ease;
+}
+.btn-close-overlay:hover,
+.btn-close-ppt:hover,
+.btn-close-media:hover{
+  color: #0b0d10;
+  background: rgba(247, 244, 238, .94);
+  border-color: transparent;
+  letter-spacing: .18em;
+  box-shadow: none;
+}
+.btn-close-overlay:active,
+.btn-close-ppt:active,
+.btn-close-media:active{ transform: translateY(1px); }
+
+/* 三个弹层用同一个退场节奏：0.5s、同一条曲线，回主站时不再一个快一个慢 */
+#ai-portfolio-page,
+#ppt-portfolio-page,
+#media-portfolio-page{
+  transition: opacity .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+
+/* 手机端：顶部纸边与按钮错开 */
+@media (max-width: 640px){
+  .btn-close-overlay,
+  .btn-close-ppt,
+  .btn-close-media{ top: calc(env(safe-area-inset-top, 0px) + 12px); left: calc(env(safe-area-inset-left, 0px) + 12px); }
+  #ai-portfolio-page::before,
+  #ppt-portfolio-page::before,
+  #media-portfolio-page::before{ top: 12px; }
+}
+
+/* 横滑轨道：独立合成层，滚动只重排 transform */
+.skills-grid.horizontal-track{
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* 标题也用同一套，避免"标题是设计字体、正文是系统字体"的割裂 */
+.hero-name, .academic-title, .hero-flog, .dp-title, .library-entry-copy h2{
+  font-family: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 正文里的强调词用 900，和标题同一支笔，不用浏览器合成粗体 */
+strong, b{
+  font-weight: 900;
+  font-synthesis-weight: none;
+}
+
+/* 首屏：从这里开始（三个入口，不做卡片，一行字） */
+.hero-paths{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px;
+  margin-top:18px; font-family:var(--yyc-mono);
+  font-size:10.5px; letter-spacing:.14em;
+}
+.hero-paths__k{ color:var(--ink-3); }
+.hero-paths a{
+  color:var(--ink-2); text-decoration:none; border-bottom:1px solid transparent;
+  transition:color .25s, border-color .25s;
+}
+.hero-paths a:hover{ color:var(--cyan); border-bottom-color:currentColor; }

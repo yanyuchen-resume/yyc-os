@@ -3,71 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#08090c" />
-<title>文字 · 鄢雨辰</title>
-<meta name="description" content="鄢雨辰的文字作品：诗歌《编译一场灰蓝色的雨》、《时差》创作手记与开发记录、一次答辩复盘。" />
-<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261130a">
-<link rel="stylesheet" href="css/tape-lib.css?v=20261130a">
-<style>
-  :root{
-    --ink: #f2f4f6; --dim: rgba(226,232,240,.62); --line: rgba(255,255,255,.12);
-    --cyan: #22d3ee; --bg: #0b0e12;
-  }
-  body{ background: var(--bg); color: var(--ink); margin:0; }
-  .wrap{ max-width: 780px; margin: 0 auto; padding: 0 20px 100px; }
-
-  /* 头 */
-  .top{ position: sticky; top:0; z-index: 20; display:flex; align-items:center; justify-content:space-between;
-        padding: 14px 20px; backdrop-filter: blur(10px);
-        background: rgba(11,14,18,.78); border-bottom: 1px solid var(--line); }
-  .top a{ color: var(--dim); text-decoration:none; font-family: var(--mono); font-size: 11px; letter-spacing:.14em; }
-  .top a:hover{ color: var(--cyan); }
-  .top__k{ color: var(--cyan); font-family: var(--mono); font-size:10px; letter-spacing:.2em; }
-
-  /* 首屏 */
-  .lead{ padding: 56px 0 28px; }
-  .lead__k{ font-family: var(--mono); font-size:10px; letter-spacing:.24em; color: var(--cyan); margin-bottom:14px; }
-  .lead h1{ margin:0 0 14px; font-size: clamp(30px, 7vw, 52px); font-weight:900; line-height:1.15; letter-spacing:-.03em; }
-  .lead p{ margin:0; color: var(--dim); font-size: 14.5px; line-height: 1.9; max-width: 34em; }
-
-  /* 诗 */
-  .poem{ margin: 34px 0 64px; padding: 30px 26px 26px;
-         border:1px solid var(--line); border-radius: 14px;
-         background: linear-gradient(180deg, rgba(34,211,238,.045), rgba(255,255,255,.012)); position:relative; }
-  .poem::before{ content:"TRK 05 · SIDE B"; position:absolute; top:14px; right:18px;
-                 font-family: var(--mono); font-size:9px; letter-spacing:.2em; color: rgba(226,232,240,.38); }
-  .poem__meta{ font-family: var(--mono); font-size:10px; letter-spacing:.2em; color: var(--cyan); margin-bottom: 22px; }
-  .poem__body{ font-size: clamp(15px, 2.2vw, 17px); line-height: 2.15; color: #eef2f5; white-space: pre-line; letter-spacing: .01em; }
-  .poem__sign{ margin-top: 22px; font-family: var(--mono); font-size:10px; letter-spacing:.18em; color: rgba(226,232,240,.4); }
-
-  /* 长文 */
-  .essay{ margin: 0 0 70px; }
-  .essay__k{ font-family: var(--mono); font-size:10px; letter-spacing:.24em; color: var(--cyan); margin-bottom:10px; }
-  .essay h2{ margin:0 0 20px; font-size: clamp(22px, 4vw, 32px); font-weight:900; letter-spacing:-.02em; }
-  .essay p{ margin: 0 0 18px; font-size: clamp(14.5px, 2vw, 16px); line-height: 2; color: rgba(238,242,245,.86); }
-  .essay p:last-child{ margin-bottom: 0; }
-  .essay a{ color: var(--cyan); text-decoration:none; border-bottom:1px solid rgba(34,211,238,.35); }
-
-  /* 档案 */
-  .spec{ margin: 0 0 70px; padding: 24px 24px 20px; border:1px dashed var(--line); border-radius: 12px; }
-  .spec__k{ font-family: var(--mono); font-size:10px; letter-spacing:.22em; color: var(--cyan); margin-bottom: 16px; }
-  .spec dl{ display:grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 16px 24px; margin:0; }
-  .spec dt{ font-family: var(--mono); font-size:9px; letter-spacing:.18em; color: rgba(226,232,240,.45); margin-bottom:4px; }
-  .spec dd{ margin:0; font-size: 15px; font-weight: 700; }
-
-  .spec__dl{ margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
-             display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
-  .spec__dl a{ font-family: var(--mono); font-size: 11px; letter-spacing: .12em;
-               color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(34,211,238,.35); }
-  .spec__dl span{ font-size: 12px; color: rgba(226,232,240,.45); }
-
-  .foot{ display:flex; flex-wrap:wrap; gap:12px; padding-top: 12px; border-top:1px solid var(--line); }
-  .foot a{ display:inline-flex; align-items:center; gap:6px; padding: 10px 18px; border-radius:999px;
-           font-size: 13px; text-decoration:none; color: var(--ink); border:1px solid var(--line); }
-  .foot a:hover{ border-color: var(--cyan); color: var(--cyan); }
-
-  @media (max-width: 640px){ .poem{ padding: 26px 18px 20px } .wrap{ padding: 0 16px 80px } }
-</style>
+<meta name="theme-color" content="#f7f4ee" />
+<title>写的字 — 鄢雨辰</title>
+<meta name="description" content="四篇：一首诗、两篇写《时差》的、一篇写那次答辩。" />
+<meta property="og:title" content="写的字" />
+<meta property="og:type" content="website" />
+<link rel="stylesheet" href="css/tokens.css?v=20261209f">
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261209f" />
+<link rel="stylesheet" href="css/writing.css?v=20261209f" />
+<link rel="stylesheet" href="css/page-fx.css?v=20261209f" />
+<script src="js/theme.js?v=20261209f"></script>
 </head>
 <body>
 
@@ -81,136 +26,51 @@
   <section class="lead">
     <div class="lead__k">SIDE B · 文字与叙事</div>
     <h1>写的字</h1>
-    <p>白天写代码，晚上写点别的。这里面是四篇：一首诗，两篇写《时差》的，还有一篇写那次答辩。</p>
+    <p>白天写代码，晚上写点别的。四篇按顺序读，也可以点哪篇读哪篇。</p>
   </section>
 
-  <!-- 诗 -->
-  <article class="poem">
-    <div class="poem__meta">01 · 诗歌 · 2026.11.20</div>
-    <div class="poem__body">《编译一场灰蓝色的雨》
+  <nav class="toc" aria-label="目录">
+    <a class="toc__i" href="w-01.html">
+      <span class="toc__n">01</span>
+      <span>
+        <span class="toc__t">编译一场灰蓝色的雨</span>
+        <span class="toc__d">一首关于深夜写代码的诗。落笔那天，页面刚跑通。</span>
+      </span>
+      <span class="toc__m">2026.11.20</span>
+    </a>
 
-我只有一台发烫的电脑，
-风扇转着，像一台不肯睡的旧服务器。
-深夜，我用几行笨拙的JavaScript，
-下一场只属于我的、灰蓝色的雨。
+    <a class="toc__i" href="w-02.html">
+      <span class="toc__n">02</span>
+      <span>
+        <span class="toc__t">《时差》：把一段遗憾做成能点的东西</span>
+        <span class="toc__d">创作手记。写它怎么来的，以及我怎么学会框住 AI。</span>
+      </span>
+      <span class="toc__m">2026.11.20</span>
+    </a>
 
-我向AI要一个完美的组件。
-它给我一块钢，很亮，没有体温。
-它不懂低饱和的薄雾，
-不懂那些空着的地方——是我留的，不是它漏的。
-它算不出我为什么在循环里死磕。
+    <a class="toc__i" href="w-03.html">
+      <span class="toc__n">03</span>
+      <span>
+        <span class="toc__t">四个技术决定，和一次查了一晚上的 bug</span>
+        <span class="toc__d">工程记录。只记怎么搭的，不重复故事。</span>
+      </span>
+      <span class="toc__m">2026.11</span>
+    </a>
 
-键盘噼啪响。室友睡得很沉。
-我盯着红色报错，一个一个补，
-像缝一件只有自己懂的旧衣裳。
-
-直到某一次点击，所有逻辑忽然跑通，
-那场雨终于落下来，落在她的剪影上。
-我没有跟任何人说，
-只是把最后一处空白留下。
-
-代码没有情绪。
-写它的人，也没有——
-只是我舍不得关掉那个页面。</div>
-    <div class="poem__sign">鄢雨辰 · 金融科技 01 班</div>
-  </article>
-
-  <!-- 长文 -->
-  <article class="essay">
-    <div class="essay__k">02 · 创作手记 · 2026.11.20</div>
-    <h2>《时差》：把一段遗憾做成能点的东西</h2>
-
-    <p>刚读金融科技大一的时候，我对“数智”的认知还停留在课本的名词解释。我总觉得数字技术离普通人很远，直到无数个夜晚对着浏览器敲代码，一点点捣鼓出网页小游戏《时差》，我才慢慢意识到，自己的想法是真的可以靠代码落地的。</p>
-
-    <p>最开始做这个项目，只是想把一段心里放不下的遗憾，做成能交互的网页。名字叫《时差》，说的不是地理。同一条走廊，同一个晚上，两个人的表却越走越远。很多话我没有直接说，塞进了物件里。走廊的栏杆，一张没做完的作业。点开来，才看得见她当时没说的话。</p>
-
-    <p>真正动手才知道，现实和设想差得很远。HTML 布局经常错位，CSS 调出来的颜色达不到我想要的那种薄雾感，JS 逻辑更是频繁报错。有时候就一个不起眼的小 bug，我要耗两三个小时反复排查。那阵子专业课要啃会计学、政治经济学，剩下的课余时间几乎都砸在了前端调试和项目复盘上。</p>
-
-    <p>我经常用 AI 辅助写代码，但很快发现，它总自作主张，乱改我定好的排版逻辑，甚至凭空捏造剧情。后来我还试着用它做更复杂的工程。我发现 AI 算得快，但它有个毛病：会为了“看起来完整”，去掩盖信息的断层。</p>
-
-    <p>为了框住它，我学着仔细写提示词，把审美标准和限制条件一条条写清楚。我甚至在复盘里逼着 AI 学会“留白”——如果找不到原文证据，宁可输出“无法判定”，也不许它顺着上下文瞎编。一个会说“不知道”的工具，才值得被信任。我后来还做了二周目：那四条藏起来的话，第一遍玩的人看不见，要再点一次同一个物件，才会浮出来。</p>
-
-    <p>身边不少同学在讨论，AI 会不会把创作替代掉。但在无数个调 Bug 的夜晚里，我的感受不太一样。AI 可以秒出代码，可它抓不住我想要的那种留白式的遗憾，也体会不到故事背后的情绪。</p>
-
-    <p>大一的日子并不轻松。好几次熬到深夜，宿舍其他人都睡熟了，只有屏幕的蓝光映在桌面上，键盘敲得噼啪响。我也会反问自己，花这么多时间折腾一个小游戏、改几十遍提示词，到底值不值得。可等到某一瞬间，所有代码终于跑通，或者某个原本会胡言乱语的模型终于乖乖输出了“无法判定”。那种踏实的成就感很难说清楚。</p>
-
-    <p>调交互逻辑的时候，我总想起会计课的账——借方贷方要对平，我这边是状态要能对得上。拆需求、跟 AI 反复对齐，这些笨功夫大概以后还用得上。我没有等现成成果，一台电脑，也够安放自己零碎的想法。</p>
-
-    <p>数智变革落到我身上，就是报错弹窗，和反复微调页面配色的那些夜晚。</p>
-
-    <p>现在我还在继续打磨这个项目，之后打算整理成开源代码，让同样喜欢前端、愿意自己动手的人 clone 下来就能跑。游戏停在最后那个输入框上，光标一直闪，我没有替她写下那句回复。</p>
-  </article>
-
-
-  <!-- 开发记录 -->
-  <article class="essay">
-    <div class="essay__k">03 · 开发记录 · 2026.11</div>
-    <h2>四个技术决定，和一次查了一晚上的 bug</h2>
-
-    <p>这篇只记工程部分。故事怎么来的写在上一篇，这里说它怎么被搭起来。</p>
-
-    <p>第一个决定是碎片分两种。主线 18 条，点一次物件就出；剩下 8 条要再点一次同一个位置，没有高亮，也没有提示音，只有一句很轻的反馈。这个设计让测试变复杂——同一物件要维护独立的点击计数，不能靠"这条碎片有没有解锁"反推，否则读档之后状态全错。</p>
-
-    <p>第二个决定是二周目的门槛。一周目走到第七天必须选"独自前行"，二周目入口才出现；二周目走到第七天、收集数到 20 条，真结局才解锁。三个条件任缺一个都不开。这样做的问题是玩家可能卡在 19 条，所以图鉴底部常驻一句提示，告诉他差多少。</p>
-
-    <p>第三个决定是剧情全部封进一个数据对象，和状态机分开。好处是改文案不用碰逻辑，坏处是那个对象写到第四天就开始难读，我用缩进和注释把它分块，超过两层嵌套就拆出去。</p>
-
-    <p>第四个决定是先跑通再美化。第一版是全黑底白字的原型，什么样式都没有，只验证流程：解锁、跳转、计数、结局。等逻辑全绿了才开始调色。</p>
-
-    <p>查了一晚上的是收集数。我一开始把它写死成一个值，平时看着没问题，一旦读档，碎片数变了而计数没变，真结局就永远差一条。后来改成运行时遍历碎片重算，问题消失。</p>
-
-    <p>剩下的是体力活：速通主线二十分钟，全收集四十五分钟左右，这个体量意味着每一条支路都要自己走一遍确认。改坏的版本我都留着，标了日期。</p>
-
-    <p>目前还是单文件，所有数据内联。下一步想把它拆成能 clone 就跑的仓库，附一份能看懂的 README。</p>
-  </article>
-
-  <!-- 答辩复盘 -->
-  <article class="essay" id="fanpan">
-    <div class="essay__k">04 · 答辩复盘 · 2026.11</div>
-    <h2>55.67 分</h2>
-
-    <p>报分数那天，我在门口站了一会儿。不是因为低。是因为我准备了十五页 PPT，做了一次完整的产品演示，讲到了 0.8 元一次的成本和断网不白屏，最后拿到 55.67，本科组 35 支队伍里排 27。二等奖。</p>
-
-    <p>我做的是一个 ESG 漂绿风险扫描系统。企业自己写的报告，和监管处罚公示对不上，系统就把冲突标出来。一份报告几十页，人工核三天；系统五分钟，一条结论 0.8 元，每条都附原文页码。查不到证据的时候，它输出“无法判定”，不猜。</p>
-
-    <p>现场第一个问题是“你们怎么判定 ESG”。我讲了企业对账的例子：某钢铁企业在报告里写“无重大行政处罚”，但公示里有 19 条处罚记录。第二个问题问这套是不是相当于给 agent 加一个 skill。第三个问为什么不用 WorkBuddy。三个我都答了，坐下的时候觉得自己答得还行。</p>
-
-    <p>后来才想明白三件事。</p>
-
-    <p>第一，我讲了十个亮点，评委一个都没记住。Agent 流水线、0.8 元、断网兜底、四档定级、拒答机制、五维模型、企业案例、敞口推演、落地路径——每一样我都当重点讲，结果没有一样成为重点。一场要听二十几支队，能带走的只有一句。</p>
-
-    <p>第二，我把工程语言当成了通用语言。“拒答”在技术语境里是优点，在商科评委耳朵里可能是“功能不全”。他要拿“什么都能答”的产品做对照，“答不出来就拒答”听起来像本事不够。换成“零假结论，每条输出能追到原文，追不到的不出”——意思一样，前者像缺陷，后者像承诺。</p>
-
-    <p>第三，赛道可能选错了。我报的是“AI + 智能体”，但我的四个 agent 是流水线步骤，不是自主决策的智能体。懂行的会说这不是智能体，不懂行的会问为什么不用现成的。两边都不占便宜。</p>
-
-    <p>我不服气的地方在这里：ESG 漂绿这个方向，公开能查到的产品基本是两类，一类做信息检索，一类做评级打分。核查“这句话对不上”的，几乎空白。我做的是这一层，颗粒度是句子级，可以当尽调底稿的附件。这件事有价值，只是那天的评分表里没有这一栏。</p>
-
-    <p>下一步做三件事。把十三页压到八页，第一页只写一行结果：一份报告五分钟，四档清单，一条零点八元。给三个必答题各写一段三十秒的回答，第一句给类比，第二句给数字，第三句给一个具体动作。最后把“零假结论”做到演示的第一个动作里——先输入一份系统没见过的报告，让它输出“无法判定”，再讲它能干什么。</p>
-
-    <p>那份十五页的 PPT 我还留着，标了日期。</p>
-  </article>
-
-  <!-- 档案 -->
-  <section class="spec">
-    <div class="spec__k">《时差》项目档案 · V3.7</div>
-    <dl>
-      <div><dt>类型</dt><dd>双向视角 · 校园情感叙事</dd></div>
-      <div><dt>结构</dt><dd>7 天双线 + 二周目</dd></div>
-      <div><dt>碎片池</dt><dd>26 条（主线 18 / 隐藏 8）</dd></div>
-      <div><dt>真结局</dt><dd>收集率 ≥ 20 条解锁</dd></div>
-      <div><dt>游玩时长</dt><dd>主线 20 分钟 / 全收集 45+</dd></div>
-      <div><dt>技术</dt><dd>原生 HTML / CSS / JS · 无框架</dd></div>
-    </dl>
-    <div class="spec__dl">
-      <a href="assets/docs/shicha-design-v3.7.pdf" download>↓ 下载《时差》设计纲要（PDF · 2 页）</a>
-      <span>公开版：只保留策划框架，已移除工程实现与测试细节</span>
-    </div>
-  </section>
+    <a class="toc__i" href="w-04.html">
+      <span class="toc__n">04</span>
+      <span>
+        <span class="toc__t">55.67 分</span>
+        <span class="toc__d">答辩复盘。技术没输，叙事输了——我后来才想明白的三件事。</span>
+      </span>
+      <span class="toc__m">2026.11</span>
+    </a>
+  </nav>
 
   <nav class="foot">
-    <a href="https://shicha.yycos.com.cn/" target="_blank" rel="noopener">去玩《时差》 ↗</a>
-    <a href="tape-lib.html">磁带库 ↗</a>
     <a href="index.html">← 回主界面</a>
+    <a href="tape-lib.html">磁带库 ↗</a>
+    <a href="system.html">设计语言 ↗</a>
   </nav>
 
 </div>

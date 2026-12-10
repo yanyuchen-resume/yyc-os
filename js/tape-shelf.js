@@ -120,6 +120,12 @@ async function buildAtlas() {
     }
     done++;
     if (veilBar) veilBar.style.width = Math.round((done / tapeList.length) * 100) + '%';
+    /* 加载文案人格化：不报百分比，报"正在做什么" */
+    if (veilText) {
+      var lines = ['正在把磁带盒摆上架…', '擦一下柜子上的灰…', '把标签一盒一盒贴好…', '调一下顶灯…', '后退一步看看…'];
+      var i = Math.min(lines.length - 1, Math.floor((done / tapeList.length) * lines.length));
+      if (veilText.textContent !== lines[i]) veilText.textContent = lines[i];
+    }
   }));
 
   atlasTex = new THREE.CanvasTexture(cvs);

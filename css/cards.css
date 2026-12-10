@@ -7,14 +7,16 @@
 .card {
   position: relative;
   flex: 0 0 auto;
-  width: 80vw;
-  max-width: 380px;
+  width: 86vw;
+  max-width: 430px;
   aspect-ratio: 3 / 4;
   border-radius: 14px;
   overflow: hidden;
   background: #0b0f14;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
   isolation: isolate;
+  transform: translateZ(0);
+  backface-visibility: hidden;
   transition: box-shadow .4s ease, transform .4s ease;
 }
 .card[onclick] { cursor: pointer; }
@@ -26,7 +28,7 @@
   background-size: 108% auto;      /* 留出视差余量 */
   background-position: 50% 74%;    /* y 固定在 74%，地平线不动 */
   background-repeat: no-repeat;
-  will-change: filter, background-position;
+  will-change: filter;
 }
 .card__amb {
   position: absolute; inset: 0; z-index: 1;
@@ -82,9 +84,9 @@
 
 /* 移动端：卡片收窄 */
 @media (max-width: 640px) {
-  .card { width: 78vw; max-width: 330px; }
+  .card { width: 86vw; max-width: 400px; }
   .card__body { padding: 2rem 1.5rem; }
-  .card__title { font-size: 1.9rem; }
+  .card__title { font-size: 2.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -107,12 +109,12 @@
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(circle,
-      rgba(255, 246, 224, .55) 0%,
-      rgba(255, 220, 170, .28) 26%,
-      rgba(255, 190, 130, .10) 52%,
+      rgba(255, 246, 224, .42) 0%,
+      rgba(255, 220, 170, .20) 26%,
+      rgba(255, 190, 130, .07) 52%,
       transparent 72%);
-  mix-blend-mode: screen;
   opacity: var(--go, .8);
+  will-change: opacity, transform;
   will-change: opacity, transform, left;
 }
 

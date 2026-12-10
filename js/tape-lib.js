@@ -55,31 +55,31 @@
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(render)
     .catch(function () {
-      var t = document.querySelector('.hero__t');
-      if (t) t.textContent = '清单没加载上';
+      var sub = document.getElementById('heroSub');
+      if (sub) sub.textContent = '清单没加载上，画布与走廊仍可进入';
     });
 
   function render(list) {
     if (!list || !list.length) return;
 
-    /* hero 用第一盘 */
-    var hero = list[0];
-    var art = document.querySelector('.hero__art img');
-    if (art) { art.src = hero.cover; art.alt = hero.title; }
-    document.querySelector('.hero__t').textContent = hero.title;
-    document.querySelector('.hero__sub').textContent = list.length + ' 张 · 项目 / 证书 / 现场 · 2026';
+    var subEl = document.getElementById('heroSub');
+    if (subEl) subEl.textContent = list.length + ' 张 · 项目 / 证书 / 现场 · 2026';
 
     /* 横向行 */
     var row = document.querySelector('.row');
-    list.slice(1, 9).forEach(function (t) {
-      var a = document.createElement('a');
-      a.className = 'mini';
-      a.href = 'tape-shelf.html';
-      a.innerHTML =
-        '<div class="mini__art"><img src="' + t.cover + '" alt="' + t.title + '" loading="lazy"></div>' +
-        '<div class="mini__t">' + t.title + '</div>';
-      row.appendChild(a);
-    });
+    /* 只留一张卡：磁带库自己的封套 */
+    row.innerHTML = '';
+    var card = document.createElement('article');
+    card.className = 'tcard tcard--solo';
+    card.innerHTML =
+      '<div class="tcard__shot"><img src="assets/generated/cover-cassette.webp" alt="磁带库封套" loading="lazy" decoding="async"></div>' +
+      '<div class="tcard__meta">TRK 00 &nbsp;·&nbsp; ARCHIVE &nbsp;&nbsp;|&nbsp;&nbsp; SIDE A &nbsp;&nbsp;|&nbsp;&nbsp; ' + list.length + ' 盘 · 2026</div>' +
+      '<h3 class="tcard__t">磁带库<br>一个人的存档柜</h3>' +
+      '<div class="tcard__acts">' +
+        '<a class="tcard__btn tcard__btn--solid" href="tape-shelf.html">进 3D 走廊 ↗</a>' +
+        '<a class="tcard__btn" href="tape-drop.html">把带子倒出来 ↗</a>' +
+      '</div>';
+    row.appendChild(card);
 
     /* 拼图墙（已改为无限画布，这里跳过） */
     var wall = document.querySelector('.lattice');

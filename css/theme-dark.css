@@ -1,15 +1,6 @@
 /* ============ 黑夜模式 ============ */
 html[data-yyc-theme="dark"]{
-  --bg-page:#0a0c10;
-  --bg-card:#13171d;
-  --text-primary:#f1f3f5;
-  --text-secondary:#a6b0ba;
-  --text-tertiary:#6b7681;
-  --accent-color:#22d3ee;
-  --border-color:#232932;
-  --bg-muted:#15191f;
-  --shadow-sm:0 4px 6px -1px rgba(0,0,0,.5);
-  --shadow-md:0 10px 15px -3px rgba(0,0,0,.6);
+  /* 调色板由 css/tokens.css 统一提供，这里不再重复定义 */
   color-scheme: dark;
 }
 html[data-yyc-theme="dark"] body{

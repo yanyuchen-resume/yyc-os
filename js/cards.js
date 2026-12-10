@@ -52,46 +52,65 @@
     }
 
     /* 太阳沿弧线连续走完整个轨道 */
-    function update() {
+    /* ---- 性能：每帧只算一次，且只在数值变化时写样式 ---- */
+    var last = { amb: '', text: '', bright: -1, glowO: '', glowS: '', drift: '' };
+    var rafId = 0, pending = false;
+
+    function frame() {
+      pending = false;
       var p = progress();
 
-      var brightness = 0.4 + Math.sin(p * Math.PI) * 0.6;
+      /* 亮度量化到 0.02 一档：样式写入从每帧 60 次降到十来次 */
+      var brightRaw = 0.4 + Math.sin(p * Math.PI) * 0.6;
+      var brightness = Math.round(brightRaw * 50) / 50;
       var ambColor = blend(AMB, p, true);
       var textColor = blend(TEXT, p, false);
 
-      /* 太阳的“呼吸”：随滚动升起→最亮→落下（光斑在照片光源位置原地缩放） */
       var rise = p <= .25 ? p / .25 : (p >= .75 ? (1 - p) / .25 : 1);
-      var glowOpacity = (0.35 + rise * 0.55).toFixed(3);
-      var glowScale = (0.86 + rise * 0.34).toFixed(3);
+      var glowO = (0.35 + rise * 0.55).toFixed(2);
+      var glowS = (0.86 + rise * 0.34).toFixed(2);
+      var drift = ((p - 0.5) * 5).toFixed(1);
+
+      var ambChanged = ambColor !== last.amb;
+      var textChanged = textColor !== last.text;
+      var brightChanged = brightness !== last.bright;
+      var glowChanged = glowO !== last.glowO || glowS !== last.glowS || drift !== last.drift;
+
+      if (!ambChanged && !textChanged && !brightChanged && !glowChanged) return;
+
+      last.amb = ambColor; last.text = textColor; last.bright = brightness;
+      last.glowO = glowO; last.glowS = glowS; last.drift = drift;
 
       cards.forEach(function (card) {
-        var bg = card.querySelector('.card__bg');
-        var amb = card.querySelector('.card__amb');
-        var glow = card.querySelector('.card__glow');
-        var title = card.querySelector('.card__title');
-        var icon = card.querySelector('.card__icon');
-
-        if (amb) {
-          amb.style.backgroundColor = ambColor;
-          amb.style.opacity = '1';
+        if (ambChanged) {
+          var amb = card.querySelector('.card__amb');
+          if (amb) amb.style.backgroundColor = ambColor;
         }
-        if (glow) {
-          glow.style.setProperty('--go', glowOpacity);
-          glow.style.setProperty('--gs', glowScale);
-          /* 轻微横向漂移，像太阳在走，但幅度小到不会离开照片里的光源 */
-          var drift = (p - 0.5) * 5;
-          glow.style.left = 'calc(var(--gx) + ' + drift.toFixed(2) + '%)';
+        if (glowChanged) {
+          var glow = card.querySelector('.card__glow');
+          if (glow) {
+            glow.style.setProperty('--go', glowO);
+            glow.style.setProperty('--gs', glowS);
+            glow.style.left = 'calc(var(--gx) + ' + drift + '%)';
+          }
         }
-        if (bg) {
-          bg.style.filter = 'brightness(' + brightness.toFixed(3) + ')';
-          /* 底图视差：卡片穿过屏幕时，背景比卡片慢半拍（±4%） */
-          var rect = card.getBoundingClientRect();
-          var off = (rect.left + rect.width / 2 - window.innerWidth / 2) / window.innerWidth;
-          bg.style.backgroundPosition = (50 + off * 4).toFixed(2) + '% 74%';
+        if (brightChanged) {
+          var bg = card.querySelector('.card__bg');
+          if (bg) bg.style.filter = 'brightness(' + brightness.toFixed(2) + ')';
         }
-        if (title) title.style.color = textColor;
-        if (icon) icon.style.fill = textColor;
+        if (textChanged) {
+          var title = card.querySelector('.card__title');
+          var icon = card.querySelector('.card__icon');
+          if (title) title.style.color = textColor;
+          if (icon) icon.style.fill = textColor;
+        }
       });
+    }
+
+    function update() {
+      if (pending) return;
+      pending = true;
+      rafId = requestAnimationFrame(frame);
     }
 
     window.addEventListener('scroll', update, { passive: true });

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f4ee" />
+<title>四个技术决定，和一次查了一晚上的 bug — 鄢雨辰</title>
+<meta name="description" content="《时差》的工程记录：碎片分两种、二周目门槛、数据与状态分离、先跑通再美化。" />
+<meta property="og:title" content="四个技术决定，和一次查了一晚上的 bug" />
+<meta property="og:type" content="article" />
+<link rel="preload" href="assets/fonts/subset/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=20261209f">
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261209f" />
+<link rel="stylesheet" href="css/writing.css?v=20261209f" />
+<link rel="stylesheet" href="css/page-fx.css?v=20261209f" />
+<script src="js/theme.js?v=20261209f"></script>
+</head>
+<body>
+<div class="read-prog" aria-hidden="true"><i id="readBar"></i></div>
+
+<header class="top">
+  <a href="writing.html">← 目录</a>
+  <span class="top__k">WRITING · 3/04</span>
+</header>
+
+<div class="wrap">
+  <article class="art">
+    <header class="art-head">
+      <div class="art-k">03 · 开发记录</div>
+      <h1 class="art-h1">四个技术决定，和一次查了一晚上的 bug</h1>
+      <div class="art-meta">2026.11 · 约 900 字 · 读完 4 分</div>
+    </header>
+    <p>这篇只记工程部分。故事怎么来的写在上一篇，这里说它怎么被搭起来。</p>
+    <p>第一个决定是碎片分两种。主线 18 条，点一次物件就出；剩下 8 条要再点一次同一个位置，没有高亮，也没有提示音，只有一句很轻的反馈。这个设计让测试变复杂——同一物件要维护独立的点击计数，不能靠"这条碎片有没有解锁"反推，否则读档之后状态全错。</p>
+    <p>第二个决定是二周目的门槛。一周目走到第七天必须选"独自前行"，二周目入口才出现；二周目走到第七天、收集数到 20 条，真结局才解锁。三个条件任缺一个都不开。这样做的问题是玩家可能卡在 19 条，所以图鉴底部常驻一句提示，告诉他差多少。</p>
+    <p>第三个决定是剧情全部封进一个数据对象，和状态机分开。好处是改文案不用碰逻辑，坏处是那个对象写到第四天就开始难读，我用缩进和注释把它分块，超过两层嵌套就拆出去。</p>
+    <p>第四个决定是先跑通再美化。第一版是全黑底白字的原型，什么样式都没有，只验证流程：解锁、跳转、计数、结局。等逻辑全绿了才开始调色。</p>
+    <p>查了一晚上的是收集数。我一开始把它写死成一个值，平时看着没问题，一旦读档，碎片数变了而计数没变，真结局就永远差一条。后来改成运行时遍历碎片重算，问题消失。</p>
+    <p>剩下的是体力活：速通主线二十分钟，全收集四十五分钟左右，这个体量意味着每一条支路都要自己走一遍确认。改坏的版本我都留着，标了日期。</p>
+    <p>目前还是单文件，所有数据内联。下一步想把它拆成能 clone 就跑的仓库，附一份能看懂的 README。</p>
+  </article>
+
+  <nav class="pager">
+    <a href="w-02.html">← 02 创作手记</a>
+    <a href="w-04.html">04 答辩复盘 →</a>
+  </nav>
+
+  <nav class="foot">
+    <a href="writing.html">← 回到目录</a>
+    <a href="index.html">主界面 ↗</a>
+    <a href="system.html">设计语言 ↗</a>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('readBar'); if(!bar) return;
+  var raf=0;
+  function upd(){
+    if(raf) return; raf=requestAnimationFrame(function(){
+      raf=0; var h=document.documentElement;
+      var max=h.scrollHeight-h.clientHeight;
+      bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0).toFixed(4)+')';
+    });
+  }
+  addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
+<script>
+/* 键盘翻页：← / J 上一篇，→ / K 下一篇 */
+(function(){
+  var prev='w-02.html', next='w-04.html';
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t=e.target.tagName;
+    if (t==='INPUT'||t==='TEXTAREA') return;
+    var k=e.key.toLowerCase();
+    if ((k==='arrowleft'||k==='j') && prev) { location.href=prev; }
+    if ((k==='arrowright'||k==='k') && next) { location.href=next; }
+  });
+})();
+</script>
+</body>
+</html>

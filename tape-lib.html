@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-yyc-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#08090c" />
+<meta name="description" content="磁带库存档柜：作品、证书、现场，按 SIDE A / B 归档，可以进 3D 走廊或把带子倒出来。" />
 <title>磁带库 · 鄢雨辰</title>
-<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261130a">
-<link rel="stylesheet" href="css/tape-lib.css?v=20261130a">
+<link rel="stylesheet" href="css/tokens.css?v=20261209f">
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261209f">
+<link rel="stylesheet" href="css/tape-lib.css?v=20261209f">
+<link rel="stylesheet" href="css/page-fx.css?v=20261209f" />
 </head>
 <body>
 
@@ -20,22 +23,35 @@
 <section class="hero">
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__row">
-    <div class="hero__art"><img src="" alt=""></div>
     <div class="hero__meta">
       <div class="hero__label">SIDE A · NOW IN ROTATION</div>
-      <h1 class="hero__t">载入中…</h1>
-      <p class="hero__sub">—</p>
+      <h1 class="hero__t">磁带库</h1>
+      <p class="hero__sub" id="heroSub">17 张 · 项目 / 证书 / 现场 · 2026</p>
     </div>
   </div>
   <div class="hero__acts">
     <a class="btn btn--solid" href="tape-shelf.html">▶ 3D 磁带库 · 按住穿行</a>
   </div>
+
+  <!-- 走带动效：纯 SVG + CSS，不加载任何动画库 -->
+  <svg class="reels" viewBox="0 0 240 64" aria-hidden="true">
+    <g class="reels__left">
+      <circle cx="34" cy="32" r="20"/><circle cx="34" cy="32" r="7"/>
+      <path d="M34 20v6M34 38v6M22 32h6M40 32h6"/>
+    </g>
+    <g class="reels__right">
+      <circle cx="206" cy="32" r="20"/><circle cx="206" cy="32" r="7"/>
+      <path d="M206 20v6M206 38v6M194 32h6M212 32h6"/>
+    </g>
+    <path class="reels__tape" d="M54 32H186"/>
+    <path class="reels__tape reels__tape--b" d="M54 40Q120 58 186 40"/>
+  </svg>
+
 </section>
 
 <section class="sec">
-  <div class="sec__head">
-    <h2 class="sec__t">最近整理</h2>
-    <span class="sec__k">RECENT · 08</span>
+  <div class="sec__head sec__head--bare">
+    <span class="sec__k">SIDE A · 01 · 最近整理</span>
   </div>
   <div class="row"></div>
 </section>
@@ -54,18 +70,20 @@
 <nav class="tabbar" aria-label="分区">
   <a class="tab is-on" href="#"><span class="tab__i" aria-hidden="true"></span>库</a>
   <a class="tab" href="tape-shelf.html"><span class="tab__i" aria-hidden="true"></span>3D</a>
+  <a class="tab" href="tape-drop.html"><span class="tab__i" aria-hidden="true"></span>落带</a>
+  <a class="tab" href="system.html"><span class="tab__i" aria-hidden="true"></span>语言</a>
   <a class="tab" href="index.html"><span class="tab__i" aria-hidden="true"></span>母带</a>
 </nav>
 
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true">
   <button class="viewer__x" id="viewerX" type="button" aria-label="关闭">✕</button>
-  <img id="viewerImg" alt="">
+  <img id="viewerImg" alt="" decoding="async">
   <p class="viewer__cap" id="viewerCap"></p>
 </div>
 
-<script src="js/tape-lib.js?v=20261130a" defer></script>
-<script src="js/audio.js?v=20261130a" defer></script>
-<script src="js/tape-canvas.js?v=20261130a" defer></script>
+<script src="js/tape-lib.js?v=20261209f" defer></script>
+<script src="js/audio.js?v=20261209f" defer></script>
+<script src="js/tape-canvas.js?v=20261209f" defer></script>
 </body>
 </html>

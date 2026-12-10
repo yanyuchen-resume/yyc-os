@@ -2,7 +2,7 @@
         #ai-portfolio-page {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 9999;
             opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
-            background-color: #14181d;
+            background-color: #10141a;
             background-image:
                 radial-gradient(120% 90% at 50% -10%, rgba(34,211,238,.05), transparent 60%),
                 radial-gradient(90% 70% at 50% 110%, rgba(255,214,170,.04), transparent 62%),

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f4ee" />
+<title>55.67 分 — 鄢雨辰</title>
+<meta name="description" content="一次省级答辩的复盘：技术没输，叙事输了。" />
+<meta property="og:title" content="55.67 分" />
+<meta property="og:type" content="article" />
+<link rel="preload" href="assets/fonts/subset/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css?v=20261209f">
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261209f" />
+<link rel="stylesheet" href="css/writing.css?v=20261209f" />
+<link rel="stylesheet" href="css/page-fx.css?v=20261209f" />
+<script src="js/theme.js?v=20261209f"></script>
+</head>
+<body>
+<div class="read-prog" aria-hidden="true"><i id="readBar"></i></div>
+
+<header class="top">
+  <a href="writing.html">← 目录</a>
+  <span class="top__k">WRITING · 4/04</span>
+</header>
+
+<div class="wrap">
+  <article class="art">
+    <header class="art-head">
+      <div class="art-k">04 · 答辩复盘</div>
+      <h1 class="art-h1 art-h1--quiet">55.67 分</h1>
+      <div class="art-meta">2026.11</div>
+      <p class="art-lead">一些奇思妙想，一次答辩复盘。</p>
+    </header>
+    <p>报分数那天，我在门口站了一会儿。不是因为低。是因为我准备了十五页 PPT，做了一次完整的产品演示，讲到了 0.8 元一次的成本和断网不白屏，最后拿到 55.67，本科组 35 支队伍里排 27。二等奖。</p>
+    <p>我做的是一个 ESG 漂绿风险扫描系统。企业自己写的报告，和监管处罚公示对不上，系统就把冲突标出来。一份报告几十页，人工核三天；系统五分钟，一条结论 0.8 元，每条都附原文页码。查不到证据的时候，它输出“无法判定”，不猜。</p>
+    <p>现场第一个问题是“你们怎么判定 ESG”。我讲了企业对账的例子：某钢铁企业在报告里写“无重大行政处罚”，但公示里有 19 条处罚记录。第二个问题问这套是不是相当于给 agent 加一个 skill。第三个问为什么不用 WorkBuddy。三个我都答了，坐下的时候觉得自己答得还行。</p>
+    <p>后来才想明白三件事。</p>
+    <p>第一，我讲了十个亮点，评委一个都没记住。Agent 流水线、0.8 元、断网兜底、四档定级、拒答机制、五维模型、企业案例、敞口推演、落地路径——每一样我都当重点讲，结果没有一样成为重点。一场要听二十几支队，能带走的只有一句。</p>
+    <p>第二，我把工程语言当成了通用语言。“拒答”在技术语境里是优点，在商科评委耳朵里可能是“功能不全”。他要拿“什么都能答”的产品做对照，“答不出来就拒答”听起来像本事不够。换成“零假结论，每条输出能追到原文，追不到的不出”——意思一样，前者像缺陷，后者像承诺。</p>
+    <p>第三，赛道可能选错了。我报的是“AI + 智能体”，但我的四个 agent 是流水线步骤，不是自主决策的智能体。懂行的会说这不是智能体，不懂行的会问为什么不用现成的。两边都不占便宜。</p>
+    <p>我不服气的地方在这里：ESG 漂绿这个方向，公开能查到的产品基本是两类，一类做信息检索，一类做评级打分。核查“这句话对不上”的，几乎空白。我做的是这一层，颗粒度是句子级，可以当尽调底稿的附件。这件事有价值，只是那天的评分表里没有这一栏。</p>
+    <p>下一步做三件事。把十三页压到八页，第一页只写一行结果：一份报告五分钟，四档清单，一条零点八元。给三个必答题各写一段三十秒的回答，第一句给类比，第二句给数字，第三句给一个具体动作。最后把“零假结论”做到演示的第一个动作里——先输入一份系统没见过的报告，让它输出“无法判定”，再讲它能干什么。</p>
+    <p>同一个项目后来又投了人工智能应用创新大赛，拿了省赛三等奖。两个赛道都没进一等，但两次评委问的是完全不同的问题，这比名次有用。</p>
+    <p>那份十五页的 PPT 我还留着，标了日期。</p>
+  </article>
+
+  <nav class="pager" aria-label="翻篇（← → 也可）">
+    <a href="w-03.html">← 03 开发记录</a>
+    
+  </nav>
+
+  <nav class="foot">
+    <a href="writing.html">← 回到目录（或按 ←）</a>
+    <a href="index.html">主界面 ↗</a>
+    <a href="system.html">设计语言 ↗</a>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('readBar'); if(!bar) return;
+  var raf=0;
+  function upd(){
+    if(raf) return; raf=requestAnimationFrame(function(){
+      raf=0; var h=document.documentElement;
+      var max=h.scrollHeight-h.clientHeight;
+      bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0).toFixed(4)+')';
+    });
+  }
+  addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
+<script>
+/* 键盘翻页：← / J 上一篇，→ / K 下一篇 */
+(function(){
+  var prev='w-03.html', next=null;
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t=e.target.tagName;
+    if (t==='INPUT'||t==='TEXTAREA') return;
+    var k=e.key.toLowerCase();
+    if ((k==='arrowleft'||k==='j') && prev) { location.href=prev; }
+    if ((k==='arrowright'||k==='k') && next) { location.href=next; }
+  });
+})();
+</script>
+</body>
+</html>

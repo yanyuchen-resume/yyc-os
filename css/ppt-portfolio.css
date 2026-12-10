@@ -4,7 +4,7 @@
             height: 100dvh;
             --drag-bar-size: 45px;
             opacity: 0; pointer-events: none; transition: opacity 0.5s ease;
-            background-color: #14181d;
+            background-color: #10141a;
             background-image: radial-gradient(120% 90% at 50% -10%, rgba(34,211,238,.05), transparent 60%), radial-gradient(90% 70% at 50% 110%, rgba(255,214,170,.04), transparent 62%);
             display: block; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
         }

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-yyc-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f4ee" />
+<title>磁带语言 · 这套站是怎么搭的</title>
+<meta name="description" content="纸色、三档字重、时间码、网格、光效、动效参数。这套站的全部参数，和否掉的方案。" />
+<link rel="stylesheet" href="css/tokens.css?v=20261209f">
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261209f" />
+<style>
+  :root{
+    --mono:"Space Mono",ui-monospace,Consolas,monospace;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --spring:cubic-bezier(.34,1.56,.64,1);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    background:var(--paper); color:var(--ink); line-height:1.85;
+    font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background-image:var(--paper-texture); background-size:var(--paper-texture-size);
+  }
+  .wrap{ max-width:940px; margin:0 auto; padding:0 20px; }
+
+  .top{ position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center;
+    justify-content:space-between; padding:12px 18px; backdrop-filter:blur(10px);
+    background:rgba(247,244,238,.85); border-bottom:1px solid var(--line); }
+  .top a{ color:var(--ink-2); text-decoration:none; font-family:var(--mono); font-size:11px; letter-spacing:.14em; }
+  .top a:hover{ color:var(--cyan); }
+  .top__k{ font-family:var(--mono); font-size:10px; letter-spacing:.22em; color:var(--cyan); }
+
+  .prog{ position:fixed; top:0; left:0; right:0; height:2px; z-index:60; pointer-events:none; }
+  .prog i{ display:block; height:100%; width:100%; transform:scaleX(0); transform-origin:0 50%;
+    background:var(--cyan); transition:transform .08s linear; }
+
+  .hero{ padding:calc(80px + 6vh) 0 48px; }
+  .k{ font-family:var(--mono); font-size:10px; letter-spacing:.24em; color:var(--cyan); margin-bottom:12px; }
+  h1{ font-size:clamp(26px,5.6vw,44px); font-weight:900; line-height:1.18; letter-spacing:-.03em; }
+  .lead{ margin-top:14px; color:var(--ink-2); font-size:clamp(14.5px,2vw,16px); max-width:34em; }
+
+  .sec{ padding:34px 0; border-top:1px solid var(--line); }
+  .sec:first-of-type{ padding-top:24px; }
+  .sec__h{ display:flex; align-items:baseline; gap:14px; margin-bottom:8px; }
+  .sec__n{ font-family:var(--mono); font-size:11px; letter-spacing:.2em; color:var(--cyan); }
+  h2{ font-size:clamp(19px,3.6vw,26px); font-weight:900; letter-spacing:-.02em; }
+  .why{ color:var(--ink-3); font-size:13.5px; margin:8px 0 14px; max-width:36em; line-height:1.9; }
+
+  table.spec{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  table.spec th, table.spec td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+  table.spec th{ font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--ink-3); font-weight:400; }
+  table.spec td code{ font-family:var(--mono); font-size:12px; color:var(--cyan); }
+
+  /* 现场演示区 */
+  .demo{ border:1px solid var(--line); border-radius:10px; padding:20px; background:var(--card-bg); margin-top:16px; }
+  .demo__lab{ font-family:var(--mono); font-size:9.5px; letter-spacing:.18em; color:var(--ink-3); margin-bottom:14px; }
+
+  .swatches{ display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:10px; }
+  .sw{ border-radius:8px; overflow:hidden; border:1px solid var(--line); }
+  .sw i{ display:block; height:52px; }
+  .sw span{ display:block; padding:7px 9px; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--ink-3); }
+  .sw b{ display:block; padding:0 9px 8px; font-size:11px; font-weight:700; }
+
+  .weights p{ margin:0 0 10px; }
+  .w900{ font-weight:900; font-size:30px; letter-spacing:-.02em; line-height:1.2; }
+  .w400{ font-weight:400; font-size:16px; }
+  .wmono{ font-family:var(--mono); font-size:11px; letter-spacing:.2em; color:var(--ink-3); }
+
+  .trk{ font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--ink-3); }
+  .trk b{ color:var(--ink); font-weight:400; }
+
+  .grid-demo{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .grid-demo i{ display:block; height:34px; border:1px solid var(--line); border-radius:4px; }
+
+  .spine-demo{ display:flex; gap:10px; align-items:center; }
+  .cassette{ width:150px; height:94px; border-radius:6px; background:#10141a; border:1px solid rgba(0,0,0,.2);
+    position:relative; overflow:hidden; }
+  .cassette::before{ content:""; position:absolute; left:0; top:9px; bottom:9px; width:6px; background:var(--cyan); }
+  .cassette em{ position:absolute; left:16px; bottom:16px; font-style:normal; color:#eef2f5;
+    font-weight:900; font-size:15px; letter-spacing:-.01em; }
+  .cassette s{ position:absolute; left:16px; bottom:8px; text-decoration:none; color:var(--cyan);
+    font-family:var(--mono); font-size:8px; letter-spacing:.18em; }
+
+  .motion-btns{ display:flex; gap:10px; flex-wrap:wrap; }
+  .mb{ padding:10px 18px; border-radius:999px; border:1px solid var(--line); background:transparent;
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; color:var(--ink); cursor:pointer;
+    transition:transform .45s var(--spring), border-color .25s, color .25s; }
+  .mb:hover{ transform:translateY(-3px); border-color:var(--cyan); color:var(--cyan); }
+
+  .no{ display:grid; gap:10px; }
+  .no div{ padding:12px 14px; border:1px dashed var(--line); border-radius:8px; font-size:13.5px; color:var(--ink-2); }
+  .no b{ color:var(--red); font-weight:900; }
+
+  .foot{ padding:36px 0 60px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap;
+    gap:12px; justify-content:space-between; align-items:center; margin-top:20px; }
+  .foot span{ font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--ink-3); }
+  .foot a{ color:var(--cyan); text-decoration:none; }
+
+  @media (max-width:640px){
+    .grid-demo{ grid-template-columns:repeat(2,1fr); }
+    .cassette{ width:132px; height:84px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .mb{ transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+<link rel="stylesheet" href="css/page-fx.css?v=20261209f" />
+<script src="js/theme.js?v=20261209f"></script>
+</head>
+<body>
+
+<div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+
+<header class="top">
+  <a href="tape-lib.html">← 返回磁带库</a>
+  <span class="top__k">SYSTEM · 设计语言</span>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="k">TRK 00 · 这套站是怎么搭的</div>
+    <h1>磁带语言<br>一套自己定的规矩。</h1>
+    <p class="lead">这里的每一条都不是随手定的：颜色三个、字重三档、间距一套、动效两条曲线。下面把它们摊开，连同被否掉的方案。</p>
+  </section>
+
+  <!-- 01 颜色 -->
+  <section class="sec">
+    <div class="sec__h"><span class="sec__n">01</span><h2>颜色只用三个半</h2></div>
+    <p class="why">纸、墨、青，外加一个只在"风险"上出现的红笔色。多一个都不加。一屏里有两个高饱和色，就等于没有重点。</p>
+
+    <div class="swatches">
+      <div class="sw"><i style="background:#f7f4ee"></i><b>纸</b><span>#F7F4EE</span></div>
+      <div class="sw"><i style="background:#14181c"></i><b>墨</b><span>#14181C</span></div>
+      <div class="sw"><i style="background:#0e7490"></i><b>青（主强调）</b><span>#0E7490</span></div>
+      <div class="sw"><i style="background:#c8412b"></i><b>红笔（仅风险）</b><span>#C8412B</span></div>
+    </div>
+
+    <p class="why" style="margin-top:18px">红笔是最后加的。原本全站只有青色，直到 ESG 那页要标「最高风险」，青色标不出来，才补了这个色。补完只敢用三处，再多就变成警示牌。</p>
+  </section>
+
+  <!-- 02 字体 -->
+  <section class="sec">
+    <div class="sec__h"><span class="sec__n">02</span><h2>三档字重，没有中间档</h2></div>
+    <p class="why">900 给标题，400 给正文，400 的等宽给标注。跳档让对比变硬；加一档 600 会让层次塌掉，看起来像模板。</p>
+
+    <div class="demo weights">
+      <div class="demo__lab">LIVE · 字重对比</div>
+      <p class="w900">写代码，也写故事。</p>
+      <p class="w400">金融科技在读，单人全栈。这里放的是做完的东西。</p>
+      <p class="wmono">TRK 01 · SIDE A · 00:03:00</p>
+    </div>
+
+    <p class="why" style="margin-top:18px">中间那档我试过一次，标题 700、正文 500，整页立刻变软，像模板。删掉之后反而硬了。</p>
+  </section>
+
+  <!-- 03 标记 -->
+  <section class="sec">
+    <div class="sec__h"><span class="sec__n">03</span><h2>每一项都带编号</h2></div>
+    <p class="why">作品是轨道（TRK），比赛是场次（TAKE），页面是带子（SIDE A / B）。编号不是为了好看，是为了让人知道自己在哪。</p>
+
+    <div class="demo">
+      <div class="demo__lab">LIVE · 实际用法</div>
+      <p class="trk" style="margin-bottom:8px">TRK 01 · SIDE A</p>
+      <p class="trk" style="margin-bottom:8px">TAKE 02 · 项目负责人 · <b>省赛二等奖</b> · 00:04:12:06</p>
+      <p class="trk">INTERACTIVE FICTION · 2026.11</p>
+    </div>
+
+    <p class="why" style="margin-top:18px">一开始编号是装饰，写着玩。后来发现访客真的会用它定位——「第 03 盘」、「TAKE 02」，说得出来。于是改成真编号，顺序不再乱跳。</p>
+  </section>
+
+  <!-- 04 网格 -->
+  <section class="sec">
+    <div class="sec__h"><span class="sec__n">04</span><h2>40px 网格，页边距不小于 20px</h2></div>
+    <p class="why">纸感来自可见的网格线。页边距小于 8vw 的页面看起来都便宜，这条我踩过。</p>
+
+    <div class="demo">
+      <div class="demo__lab">LIVE · 40px 网格与内容宽度</div>
+      <div class="grid-demo">
+        <i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+
+    <p class="why" style="margin-top:18px">正文最宽 34em，超过这个宽度眼睛回行会丢行。区块之间的间距跟着视口高度走，手机上大概五十六像素，大屏上一百二。</p>
+  </section>
+
+  <!-- 05 磁带盒 -->
+  <section class="sec">
+    <div class="sec__h"><span class="sec__n">05</span><h2>磁带盒：色脊 6px + 两个卷轴</h2></div>
+    <p class="why">封面不是图，是一块有规格的东西：脊宽 6px、圆角 6px、卷轴两个、标签两行。规格定死，几百个盒子才不会散。</p>
+
+    <div class="demo">
+      <div class="demo__lab">LIVE · 磁带盒规格</div>
+      <div class="spine-demo">
+        <div class="cassette"><em>绿源鉴</em><s>SIDE A · 2026.12</s></div>
+        <div class="cassette" style="--cyan:#e88f4f"><em>时差</em><s>SIDE A · 2026.11</s></div>
+      </div>
+    </div>
+
+    <p class="why" style="margin-top:18px">脊宽试过 4px、8px、10px。4px 太细，卡片一多就看不见；10px 太抢，像贴了条色带。6px 是卡在中间那一档。</p>
+  </section>
+
+  <!-- 06 动效 -->
+  <section class="sec">
+    <div class="sec__h"><span class="sec__n">06</span><h2>两条曲线，够了</h2></div>
+    <p class="why">入场和颜色用 ease-out；只有"用户按下去、有物理反馈"的地方才用弹簧。全站弹簧 = 全站廉价。</p>
+
+    <div class="demo">
+      <div class="demo__lab">LIVE · 把鼠标放上去</div>
+      <div class="motion-btns">
+        <button class="mb" type="button">弹簧 · 卡片抬起</button>
+        <button class="mb" type="button">同样的曲线</button>
+      </div>
+    </div>
+
+    <p class="why" style="margin-top:18px">主题按钮那下旋转是唯一一个纯装饰的动效，我留着了。转一圈六百毫秒，转到一半换图标——不快，但每次点都值得看一眼。</p>
+  </section>
+
+  <!-- 07 否掉的 -->
+  <section class="sec">
+    <div class="sec__h"><span class="sec__n">07</span><h2>否掉的方案</h2></div>
+    <p class="why">留下的东西靠感觉，删掉的东西得说得出理由。这六条是我真试过又退掉的。</p>
+
+    <div class="no">
+      <div><b>×</b> 玻璃拟态卡片。2020 年的味道，和纸感不兼容</div>
+      <div><b>×</b> WebGL 光效。同一个视觉，CSS 渐变能做到九成，省 1.4MB</div>
+      <div><b>×</b> Lottie 动画库。单个动效用 SVG 加 keyframes 就够，省 250KB</div>
+      <div><b>×</b> 惯性滚动库。和已有的钉住滚动打架，没想清楚收益</div>
+      <div><b>×</b> 中间字重 600。层次会塌</div>
+      <div><b>×</b> 全站自定义中文字体。完整字库 19MB，只能上子集加回落</div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>YYC · SYSTEM · 设计语言 &nbsp;·&nbsp; <a href="index.html" style="color:#8a8f98">回主站</a></span>
+    <a href="esg.html">看这套语言用在一个作品上 →</a>
+  </footer>
+
+</main>
+
+<script>
+/* 阅读进度 */
+(function(){
+  var bar = document.getElementById('progBar'); if (!bar) return;
+  var raf = 0;
+  function upd(){
+    if (raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = 0;
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0).toFixed(4) + ')';
+    });
+  }
+  addEventListener('scroll', upd, { passive: true }); upd();
+})();
+</script>
+</body>
+</html>

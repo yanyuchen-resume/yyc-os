@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-yyc-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="这盘带子是空的。" />
 <title>404 · 这盘带子是空的</title>
-<meta name="theme-color" content="#0b0e12">
-<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261130a">
+<meta name="theme-color" content="#0f1318">
+<link rel="stylesheet" href="css/tokens.css?v=20261209f">
+<link rel="stylesheet" href="assets/fonts/fonts.subset.css?v=20261209f">
 <style>
   :root{ --mono:"Space Mono",ui-monospace,Consolas,monospace; }
   html,body{ height:100%; margin:0; }
   body{
-    background:#0b0e12; color:#eef2f5;
+    background:var(--paper); color:var(--ink);
+    background-image:url('assets/generated/dither-radial.webp');
+    background-size:cover; background-position:center;
+    background-size:cover; background-position:center;
+    background-blend-mode:screen;
     display:flex; align-items:center; justify-content:center;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;
     padding:24px;
@@ -26,7 +32,20 @@
     background:#22d3ee; color:#04121a; font-weight:800; font-size:13.5px;
   }
   a:hover{ background:#fff; }
+  /* 抖动底：只做质感，不抢内容 */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--paper) 55%, transparent), var(--paper) 72%);
+  }
+  .box{ position:relative; z-index:1; }
+
+  /* 404 的物理画布在文字下层 */
+  #drop{ position:fixed; inset:0; width:100%; height:100%; z-index:0; }
+  .box{ z-index:2; }
+  body::before{ z-index:1; }
+
 </style>
+<link rel="stylesheet" href="css/page-fx.css?v=20261209f" />
 </head>
 <body>
   <div class="box">
@@ -36,5 +55,60 @@
     <div class="tc">TRK -- · SIDE A · 00:00:00:00</div>
     <a href="/">← 回主界面</a>
   </div>
+<canvas id="drop" aria-hidden="true"></canvas>
+<script src="assets/vendor/matter.min.js?v=20261209f"></script>
+<script>
+/* 404 彩蛋：几盘磁带掉下来，堆在屏幕底部。点一下会再掉一排。 */
+(function(){
+  if (typeof Matter === 'undefined') return;
+  var E=Matter.Engine, R=Matter.Render, B=Matter.Bodies, C=Matter.Composite, Run=Matter.Runner;
+  var cvs=document.getElementById('drop'); if(!cvs) return;
+  var W=innerWidth, H=innerHeight;
+  var eng=E.create({constraintIterations:1}); eng.gravity.y=1.05;
+  var ren=R.create({canvas:cvs,engine:eng,options:{width:W,height:H,background:'transparent',wireframes:false,pixelRatio:Math.min(devicePixelRatio||1,2)}});
+  var cols=['#22d3ee','#0e7490','#e88f4f','#9484dd','#5ec6ea'];
+  var words=['这盘是空的','带子断了','标签掉了','找不着了','壳还在'];
+  var tapes=[];
+  function walls(){ var t=80; return [
+    B.rectangle(W/2,H+t/2,W*3,t,{isStatic:true,render:{visible:false}}),
+    B.rectangle(-t/2,H/2,t,H*3,{isStatic:true,render:{visible:false}}),
+    B.rectangle(W+t/2,H/2,t,H*3,{isStatic:true,render:{visible:false}})];}
+  function add(n){
+    for(var i=0;i<n;i++){
+      var b=B.rectangle(W*(0.2+0.6*Math.random()), -80-i*90, 104, 66, {
+        restitution:.3, friction:.6, frictionAir:.02, density:.0016,
+        chamfer:{radius:4}, angle:(Math.random()-.5)*.5,
+        render:{fillStyle:'rgba(16,20,26,.96)',strokeStyle:'rgba(255,255,255,.18)',lineWidth:1}});
+      b.plugin={c:cols[(tapes.length+i)%cols.length], w:words[(tapes.length+i)%words.length]};
+      tapes.push(b); C.add(eng.world,b);
+    }
+  }
+  Matter.Events.on(ren,'afterRender',function(){
+    var ctx=ren.context;
+    tapes.forEach(function(b){
+      ctx.save(); ctx.translate(b.position.x,b.position.y); ctx.rotate(b.angle);
+      ctx.beginPath();
+      var w=104,h=66,r=4;
+      ctx.moveTo(-w/2+r,-h/2); ctx.arcTo(w/2,-h/2,w/2,h/2,r); ctx.arcTo(w/2,h/2,-w/2,h/2,r);
+      ctx.arcTo(-w/2,h/2,-w/2,-h/2,r); ctx.arcTo(-w/2,-h/2,w/2,-h/2,r); ctx.closePath();
+      ctx.fillStyle='rgba(16,20,26,.96)'; ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,.18)'; ctx.lineWidth=1; ctx.stroke();
+      ctx.fillStyle=b.plugin.c; ctx.fillRect(-w/2,-h/2+5,5,h-10);
+      ctx.fillStyle='rgba(238,242,245,.9)'; ctx.font='700 11px "Noto Sans SC",sans-serif';
+      ctx.textAlign='left'; ctx.textBaseline='middle';
+      ctx.fillText(b.plugin.w, -w/2+12, 4);
+      ctx.restore();
+    });
+  });
+  function boot(){ C.add(eng.world,walls()); add(8); R.run(ren); Run.run(Run.create(),eng); }
+  addEventListener('resize',function(){
+    W=innerWidth;H=innerHeight; ren.options.width=W; ren.options.height=H;
+    ren.canvas.width=Math.floor(W*ren.options.pixelRatio); ren.canvas.height=Math.floor(H*ren.options.pixelRatio);
+    C.clear(eng.world,false); C.add(eng.world,walls());
+  });
+  cvs.addEventListener('click',function(){ add(4); });
+  boot();
+})();
+</script>
 </body>
 </html>

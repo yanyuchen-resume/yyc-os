@@ -32,3 +32,13 @@
   font-display: swap;
   src: url(subset/space-mono-700.woff2) format('woff2');
 }
+
+/* 长文用衬线（思源宋体 · 仅文章用字子集，240KB） */
+@font-face{
+  font-family: 'Noto Serif SC';
+  src: url('subset/noto-serif-sc-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
+}
